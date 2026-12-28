@@ -21,17 +21,14 @@ export const CASE_FILES: CaseFile[] = [
       {
         title: { fr: '1. Alerte publique', en: '1. Public Claim' },
         caption: { fr: 'Le 8 avril 2025, un message annonce des archives sociales sur BreachForums puis Telegram.', en: 'On April 8, 2025, posts announce social-security archives on BreachForums and Telegram.' },
-        emoji: '📢',
       },
       {
         title: { fr: '2. Vérification officielle', en: '2. Official Review' },
         caption: { fr: 'La CNSS ouvre des audits internes et rappelle que certains fichiers circulants sont inexacts ou anciens.', en: 'CNSS opens internal audits and notes some circulating records may be inaccurate or outdated.' },
-        emoji: '🔎',
       },
       {
         title: { fr: '3. Rappel légal', en: '3. Legal Reminder' },
         caption: { fr: 'Les autorités rappellent la loi 09-08 : la protection des données personnelles est une obligation pour tous.', en: 'Authorities recall Law 09-08: protecting personal data is everyone’s legal obligation.' },
-        emoji: '⚖️',
       },
     ],
     timeline: [
@@ -74,9 +71,9 @@ export const CASE_FILES: CaseFile[] = [
       en: 'On July 15, 2020, attackers hijacked 130 verified accounts (public figures and firms) to push a crypto scam, stealing roughly $118,000 in Bitcoin.',
     },
     comicPanels: [
-      { title: { fr: '1. Faux appel IT', en: '1. Fake IT Call' }, caption: { fr: 'Des employés en télétravail reçoivent un appel imitant le support technique (vishing).', en: 'Remote employees receive a phone call impersonating internal IT support (vishing).' }, emoji: '📞' },
-      { title: { fr: '2. Faux portail VPN', en: '2. Fake VPN Portal' }, caption: { fr: 'Ils saisissent identifiants et codes MFA sur une fausse page de connexion.', en: 'They enter credentials and MFA codes on a spoofed login page.' }, emoji: '🎣' },
-      { title: { fr: '3. Outils internes', en: '3. Admin Panel Access' }, caption: { fr: 'Les pirates prennent la main sur des outils d’administration internes et détournent 130 comptes.', en: 'Attackers reach internal support tools and hijack 130 accounts.' }, emoji: '🚨' },
+      { title: { fr: '1. Faux appel IT', en: '1. Fake IT Call' }, caption: { fr: 'Des employés en télétravail reçoivent un appel imitant le support technique (vishing).', en: 'Remote employees receive a phone call impersonating internal IT support (vishing).' } },
+      { title: { fr: '2. Faux portail VPN', en: '2. Fake VPN Portal' }, caption: { fr: 'Ils saisissent identifiants et codes MFA sur une fausse page de connexion.', en: 'They enter credentials and MFA codes on a spoofed login page.' } },
+      { title: { fr: '3. Outils internes', en: '3. Admin Panel Access' }, caption: { fr: 'Les pirates prennent la main sur des outils d’administration internes et détournent 130 comptes.', en: 'Attackers reach internal support tools and hijack 130 accounts.' } },
     ],
     timeline: [
       { time: { fr: '15 juillet 2020', en: 'July 15, 2020' }, event: { fr: 'Compromission par vishing et publication des faux messages.', en: 'Vishing compromise and fake scam posts published.' } },
@@ -119,9 +116,9 @@ export const CASE_FILES: CaseFile[] = [
       en: 'On April 24, 2018, without breaching MyEtherWallet’s servers, attackers hijacked internet routing (BGP) targeting Amazon Route 53 DNS to send users to a fake site.',
     },
     comicPanels: [
-      { title: { fr: '1. Routes falsifiées', en: '1. Hijacked Routes' }, caption: { fr: 'Le trafic destiné à l’annuaire DNS est dévié via de fausses annonces BGP.', en: 'Traffic headed for the DNS directory is rerouted via forged BGP announcements.' }, emoji: '🗺️' },
-      { title: { fr: '2. Alerte certificat', en: '2. Cert Warning' }, caption: { fr: 'Le navigateur affiche une alerte SSL/TLS invalide — certains l’ignorent !', en: 'Browsers show an invalid SSL/TLS warning — some users click through!' }, emoji: '⚠️' },
-      { title: { fr: '3. Vol de clés', en: '3. Keys Stolen' }, caption: { fr: 'Environ 152 000 $ (~215 ETH) sont dérobés avant la correction de la route.', en: 'About $152,000 (~215 ETH) is drained before the route leak is fixed.' }, emoji: '🎭' },
+      { title: { fr: '1. Routes falsifiées', en: '1. Hijacked Routes' }, caption: { fr: 'Le trafic destiné à l’annuaire DNS est dévié via de fausses annonces BGP.', en: 'Traffic headed for the DNS directory is rerouted via forged BGP announcements.' } },
+      { title: { fr: '2. Alerte certificat', en: '2. Cert Warning' }, caption: { fr: 'Le navigateur affiche une alerte SSL/TLS invalide — certains l’ignorent !', en: 'Browsers show an invalid SSL/TLS warning — some users click through!' } },
+      { title: { fr: '3. Vol de clés', en: '3. Keys Stolen' }, caption: { fr: 'Environ 152 000 $ (~215 ETH) sont dérobés avant la correction de la route.', en: 'About $152,000 (~215 ETH) is drained before the route leak is fixed.' } },
     ],
     timeline: [
       { time: { fr: '24 avril 2018 (~11h UTC)', en: 'April 24, 2018 (~11:00 UTC)' }, event: { fr: 'Détournement de routes vers un faux serveur web.', en: 'Routes hijacked toward a rogue web server.' } },
@@ -163,9 +160,9 @@ export const CASE_FILES: CaseFile[] = [
       en: 'On October 21, 2016, the Mirai botnet — built from IoT devices (IP cameras, routers) using default passwords — flooded DNS provider Dyn, disrupting Twitter, Netflix, Spotify, PayPal, and Reddit.',
     },
     comicPanels: [
-      { title: { fr: '1. Objets vulnérables', en: '1. Weak IoT Devices' }, caption: { fr: 'Caméras et routeurs gardent leurs identifiants d’usine par défaut.', en: 'Cameras and routers keep factory-default credentials.' }, emoji: '📷' },
-      { title: { fr: '2. Armée zombie', en: '2. Zombie Swarm' }, caption: { fr: 'Mirai les regroupe en botnet piloté à distance (C2).', en: 'Mirai recruits them into a remotely commanded botnet (C2).' }, emoji: '🤖' },
-      { title: { fr: '3. Panne DNS', en: '3. DNS Outage' }, caption: { fr: 'Des millions d’internautes ne peuvent plus joindre de grands services.', en: 'Millions cannot reach major online platforms.' }, emoji: '🌊' },
+      { title: { fr: '1. Objets vulnérables', en: '1. Weak IoT Devices' }, caption: { fr: 'Caméras et routeurs gardent leurs identifiants d’usine par défaut.', en: 'Cameras and routers keep factory-default credentials.' } },
+      { title: { fr: '2. Armée zombie', en: '2. Zombie Swarm' }, caption: { fr: 'Mirai les regroupe en botnet piloté à distance (C2).', en: 'Mirai recruits them into a remotely commanded botnet (C2).' } },
+      { title: { fr: '3. Panne DNS', en: '3. DNS Outage' }, caption: { fr: 'Des millions d’internautes ne peuvent plus joindre de grands services.', en: 'Millions cannot reach major online platforms.' } },
     ],
     timeline: [
       { time: { fr: 'Sept. 2016', en: 'Sept. 2016' }, event: { fr: 'Publication du code source Mirai sur un forum.', en: 'Mirai source code leaked publicly.' } },
@@ -208,9 +205,9 @@ export const CASE_FILES: CaseFile[] = [
       en: 'In May 2021, a legacy active VPN account without multi-factor authentication (MFA) let attackers breach Colonial Pipeline (~45% of U.S. East Coast fuel supply).',
     },
     comicPanels: [
-      { title: { fr: '1. Mot de passe fuité', en: '1. Exposed Password' }, caption: { fr: 'Un ancien compte VPN reste actif sans deuxième preuve (MFA).', en: 'An old VPN account remains active without MFA.' }, emoji: '🔑' },
-      { title: { fr: '2. Arrêt préventif', en: '2. Pipeline Halted' }, caption: { fr: 'L’entreprise stoppe l’exploitation pour éviter une propagation vers l’industriel.', en: 'Operations are halted to prevent spread into industrial systems.' }, emoji: '⛔' },
-      { title: { fr: '3. Crise carburant', en: '3. Fuel Disruption' }, caption: { fr: 'Des files d’attente se forment pendant plusieurs jours.', en: 'Fuel shortages and long queues persist for days.' }, emoji: '⛽' },
+      { title: { fr: '1. Mot de passe fuité', en: '1. Exposed Password' }, caption: { fr: 'Un ancien compte VPN reste actif sans deuxième preuve (MFA).', en: 'An old VPN account remains active without MFA.' } },
+      { title: { fr: '2. Arrêt préventif', en: '2. Pipeline Halted' }, caption: { fr: 'L’entreprise stoppe l’exploitation pour éviter une propagation vers l’industriel.', en: 'Operations are halted to prevent spread into industrial systems.' } },
+      { title: { fr: '3. Crise carburant', en: '3. Fuel Disruption' }, caption: { fr: 'Des files d’attente se forment pendant plusieurs jours.', en: 'Fuel shortages and long queues persist for days.' } },
     ],
     timeline: [
       { time: { fr: '7 mai 2021', en: 'May 7, 2021' }, event: { fr: 'Attaque par rançongiciel et arrêt du pipeline.', en: 'Ransomware attack and pipeline shutdown.' } },
@@ -252,9 +249,9 @@ export const CASE_FILES: CaseFile[] = [
       en: 'In October 2015, an SQL injection flaw in legacy web pages inherited from Tiscali exposed personal data of 156,959 TalkTalk customers. The UK ICO issued a record £400,000 fine in 2016.',
     },
     comicPanels: [
-      { title: { fr: '1. Vieille page oubliée', en: '1. Forgotten Legacy Page' }, caption: { fr: 'Un ancien formulaire hérité d’un rachat n’est jamais corrigé.', en: 'An inherited legacy form goes unpatched.' }, emoji: '🏚️' },
-      { title: { fr: '2. Injection SQL', en: '2. SQL Injection' }, caption: { fr: 'Les entrées utilisateur sont concaténées directement dans la requête SQL.', en: 'User input is concatenated directly into SQL queries.' }, emoji: '💉' },
-      { title: { fr: '3. Sanction & coût', en: '3. Fine & Fallout' }, caption: { fr: '156 959 clients touchés, 400 000 £ d’amende et lourdes pertes commerciales.', en: '156,959 customers affected, £400,000 fine, and major subscriber loss.' }, emoji: '💸' },
+      { title: { fr: '1. Vieille page oubliée', en: '1. Forgotten Legacy Page' }, caption: { fr: 'Un ancien formulaire hérité d’un rachat n’est jamais corrigé.', en: 'An inherited legacy form goes unpatched.' } },
+      { title: { fr: '2. Injection SQL', en: '2. SQL Injection' }, caption: { fr: 'Les entrées utilisateur sont concaténées directement dans la requête SQL.', en: 'User input is concatenated directly into SQL queries.' } },
+      { title: { fr: '3. Sanction & coût', en: '3. Fine & Fallout' }, caption: { fr: '156 959 clients touchés, 400 000 £ d’amende et lourdes pertes commerciales.', en: '156,959 customers affected, £400,000 fine, and major subscriber loss.' } },
     ],
     timeline: [
       { time: { fr: 'Octobre 2015', en: 'October 2015' }, event: { fr: 'Détection de l’attaque SQLi sur le site web.', en: 'SQLi breach detected on website.' } },
@@ -296,9 +293,9 @@ export const CASE_FILES: CaseFile[] = [
       en: 'In under 20 hours, a stored XSS payload on MySpace profiles infected over 1 million users by copying itself whenever someone viewed a page, adding “samy is my hero.”',
     },
     comicPanels: [
-      { title: { fr: '1. Filtre contourné', en: '1. Filter Bypassed' }, caption: { fr: 'Le filtrage naïf par liste noire laisse passer du JavaScript déguisé.', en: 'A naive blacklist filter lets disguised JavaScript slip through.' }, emoji: '👻' },
-      { title: { fr: '2. 1 million en 20 h', en: '2. 1M Users in 20h' }, caption: { fr: 'Chaque visiteur copie automatiquement le script sur son propre profil.', en: 'Every visitor automatically copies the script onto their own profile.' }, emoji: '⚡' },
-      { title: { fr: '3. Site arrêté', en: '3. Site Taken Offline' }, caption: { fr: 'MySpace doit couper le site pour corriger la faille.', en: 'MySpace had to take the platform offline to patch it.' }, emoji: '🛑' },
+      { title: { fr: '1. Filtre contourné', en: '1. Filter Bypassed' }, caption: { fr: 'Le filtrage naïf par liste noire laisse passer du JavaScript déguisé.', en: 'A naive blacklist filter lets disguised JavaScript slip through.' } },
+      { title: { fr: '2. 1 million en 20 h', en: '2. 1M Users in 20h' }, caption: { fr: 'Chaque visiteur copie automatiquement le script sur son propre profil.', en: 'Every visitor automatically copies the script onto their own profile.' } },
+      { title: { fr: '3. Site arrêté', en: '3. Site Taken Offline' }, caption: { fr: 'MySpace doit couper le site pour corriger la faille.', en: 'MySpace had to take the platform offline to patch it.' } },
     ],
     timeline: [
       { time: { fr: '4 oct. 2005', en: 'Oct. 4, 2005' }, event: { fr: 'Diffusion et propagation exponentielle (>1 million de profils).', en: 'Exponential spread (>1 million profiles).' } },
@@ -340,9 +337,9 @@ export const CASE_FILES: CaseFile[] = [
       en: 'In May 2017, WannaCry hit hundreds of thousands of Windows machines across 150+ countries (including UK NHS and Renault Tangier, cited in course slides) by exploiting an already-patched SMBv1 flaw.',
     },
     comicPanels: [
-      { title: { fr: '1. Correctif ignoré', en: '1. Missed Patch' }, caption: { fr: 'Microsoft avait publié le correctif MS17-010 deux mois plus tôt.', en: 'Microsoft had already released patch MS17-010 two months earlier.' }, emoji: '🧩' },
-      { title: { fr: '2. Propagation éclair', en: '2. Rapid Spread' }, caption: { fr: 'Le ver se propage sur les réseaux locaux et chiffre les fichiers (rançon 300–600 $).', en: 'The worm spreads across LANs encrypting files ($300–$600 ransom).' }, emoji: '🔒' },
-      { title: { fr: '3. Kill Switch', en: '3. Kill Switch' }, caption: { fr: 'Un chercheur (Marcus Hutchins) freine la pandémie mondiale en enregistrant un domaine caché.', en: 'Researcher Marcus Hutchins slows the global outbreak by registering a hardcoded domain.' }, emoji: '🦸' },
+      { title: { fr: '1. Correctif ignoré', en: '1. Missed Patch' }, caption: { fr: 'Microsoft avait publié le correctif MS17-010 deux mois plus tôt.', en: 'Microsoft had already released patch MS17-010 two months earlier.' } },
+      { title: { fr: '2. Propagation éclair', en: '2. Rapid Spread' }, caption: { fr: 'Le ver se propage sur les réseaux locaux et chiffre les fichiers (rançon 300–600 $).', en: 'The worm spreads across LANs encrypting files ($300–$600 ransom).' } },
+      { title: { fr: '3. Kill Switch', en: '3. Kill Switch' }, caption: { fr: 'Un chercheur (Marcus Hutchins) freine la pandémie mondiale en enregistrant un domaine caché.', en: 'Researcher Marcus Hutchins slows the global outbreak by registering a hardcoded domain.' } },
     ],
     timeline: [
       { time: { fr: 'Mars 2017', en: 'March 2017' }, event: { fr: 'Microsoft publie le correctif de sécurité MS17-010.', en: 'Microsoft releases security patch MS17-010.' } },

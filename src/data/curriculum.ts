@@ -1344,12 +1344,295 @@ export const ISLANDS: IslandData[] = [
         sourceRef: 'cours_sécurité_27.pdf, p.19–20',
         difficulty: 1200,
       },
+      {
+        id: 'i8-q5',
+        islandId: 7,
+        concept: { fr: 'OWASP Top 10', en: 'OWASP Top 10' },
+        prompt: {
+          fr: 'Quel projet open-source mondial publie le célèbre classement Top 10 des risques de sécurité Web ?',
+          en: 'Which global open-source project publishes the famous Top 10 web security risks?',
+        },
+        options: [
+          { fr: 'OWASP', en: 'OWASP' },
+          { fr: 'HDMI Forum', en: 'HDMI Forum' },
+          { fr: 'JPEG Committee', en: 'JPEG Committee' },
+          { fr: 'Bluetooth SIG', en: 'Bluetooth SIG' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'L’OWASP (Open Web Application Security Project) répertorie les 10 risques web les plus critiques pour guider l’audit et le Security by Design.',
+          en: 'OWASP lists the 10 most critical web security risks to guide auditing and Security by Design.',
+        },
+        wrongHint: { fr: 'W = Web, A = Application, S = Security, P = Project.', en: 'W = Web, A = Application, S = Security, P = Project.' },
+        sourceRef: 'cours_sécurité1_27.pdf, p.44',
+        difficulty: 850,
+      },
     ],
   },
 ];
 
-// Combine final boss mix with 4 bonus questions from islands 1–7 for rich exam & boss pools
-export const ALL_QUESTIONS = ISLANDS.flatMap((i) => i.questions);
+// Additional verified course-slide questions for the full 40-question Mock Exam & adaptive review
+const EXTRA_COURSE_QUESTIONS = [
+  {
+    id: 'ex-q1',
+    islandId: 0,
+    concept: { fr: 'Vulnérabilité vs Attaque', en: 'Vulnerability vs Attack' },
+    prompt: {
+      fr: 'D’après le cours, quelle est la différence entre une vulnérabilité et une attaque ?',
+      en: 'Per the course slides, what distinguishes a vulnerability from an attack?',
+    },
+    options: [
+      { fr: 'La vulnérabilité est une faiblesse du système ; l’attaque est le moyen de l’exploiter', en: 'A vulnerability is a system weakness; an attack is the means to exploit it' },
+      { fr: 'Elles sont exactement synonymes', en: 'They are exact synonyms' },
+      { fr: 'Une attaque n’a jamais besoin de faiblesse', en: 'An attack never targets a weakness' },
+      { fr: 'Une vulnérabilité ne concerne que le matériel', en: 'Vulnerabilities are strictly hardware' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Une même vulnérabilité peut être visée par plusieurs attaques différentes ; toutes les vulnérabilités ne sont pas forcément exploitables.',
+      en: 'A single vulnerability can face several attacks, though not all flaws are exploitable.',
+    },
+    wrongHint: { fr: 'L’une est la faille, l’autre est l’action qui en profite.', en: 'One is the flaw; the other is the action exploiting it.' },
+    sourceRef: 'cours_sécurité_27.pdf, p.7',
+    difficulty: 850 as const,
+  },
+  {
+    id: 'ex-q2',
+    islandId: 1,
+    concept: { fr: 'Keylogger (Contre-mesures)', en: 'Keylogger Defenses' },
+    prompt: {
+      fr: 'Contre un keylogger (enregistreur de frappes), quelle mesure protège votre compte même si le mot de passe est capturé ?',
+      en: 'Against a keylogger, which control protects your account even if your password is captured?',
+    },
+    options: [
+      { fr: 'L’authentification à deux facteurs (2FA / MFA)', en: 'Two-factor authentication (2FA / MFA)' },
+      { fr: 'Augmenter la luminosité de l’écran', en: 'Increasing screen brightness' },
+      { fr: 'Changer de fond d’écran', en: 'Changing desktop wallpaper' },
+      { fr: 'Taper plus vite', en: 'Typing faster' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'La 2FA/MFA empêche la connexion même si le mot de passe tapé a été intercepté par un enregistreur de frappes.',
+      en: '2FA/MFA blocks unauthorized sign-in even if the typed password was captured.',
+    },
+    wrongHint: { fr: 'Ajoute une seconde preuve de connexion indépendante du clavier.', en: 'Add a second login factor independent of the keyboard.' },
+    sourceRef: 'cours_sécurité1_27.pdf, p.16',
+    difficulty: 850 as const,
+  },
+  {
+    id: 'ex-q3',
+    islandId: 1,
+    concept: { fr: 'Passkeys & FIDO2', en: 'Passkeys & FIDO2' },
+    prompt: {
+      fr: 'Pourquoi les passkeys ou clés de sécurité FIDO2 sont-elles supérieures contre le phishing ?',
+      en: 'Why are passkeys or FIDO2 security keys superior against phishing?',
+    },
+    options: [
+      { fr: 'Elles vérifient cryptographiquement le vrai domaine et refusent les faux sites', en: 'They cryptographically verify the genuine domain and reject fake sites' },
+      { fr: 'Elles remplacent le pare-feu réseau', en: 'They replace the network firewall' },
+      { fr: 'Elles désactivent HTTPS', en: 'They disable HTTPS' },
+      { fr: 'Elles raccourcissent les mots de passe à 4 chiffres', en: 'They shorten passwords to 4 digits' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Liées à l’origine du site, les passkeys ne s’authentifient jamais sur un domaine usurpé, même avec un beau logo.',
+      en: 'Origin-bound passkeys refuse to authenticate on spoofed domains, even with cloned branding.',
+    },
+    wrongHint: { fr: 'La clé vérifie automatiquement le nom de domaine exact.', en: 'The key automatically verifies the exact domain name.' },
+    sourceRef: 'Le phishing issam et Riad.pptx, s.8',
+    difficulty: 1000 as const,
+  },
+  {
+    id: 'ex-q4',
+    islandId: 2,
+    concept: { fr: 'Détection arpwatch', en: 'arpwatch Detection' },
+    prompt: {
+      fr: 'Quel outil cité dans l’exposé ARP Spoofing surveille en continu le réseau local et alerte si une association IP-MAC change ?',
+      en: 'Which tool cited in the ARP Spoofing deck continuously monitors the LAN and alerts on IP-MAC changes?',
+    },
+    options: [
+      { fr: 'arpwatch', en: 'arpwatch' },
+      { fr: 'Notepad', en: 'Notepad' },
+      { fr: 'Photoshop', en: 'Photoshop' },
+      { fr: 'WinRAR', en: 'WinRAR' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'arpwatch observe le trafic ARP et prévient l’administrateur dès qu’une adresse MAC change pour une IP connue.',
+      en: 'arpwatch monitors ARP traffic and alerts admins whenever a known IP changes MAC address.',
+    },
+    wrongHint: { fr: 'Son nom combine « arp » et « watch » (surveiller).', en: 'Its name combines “arp” and “watch.”' },
+    sourceRef: 'ARP_Spoofing_ESTK_anime.pptx, s.15',
+    difficulty: 1000 as const,
+  },
+  {
+    id: 'ex-q5',
+    islandId: 2,
+    concept: { fr: 'Vérification DNS (dig / nslookup)', en: 'DNS Lookup (dig / nslookup)' },
+    prompt: {
+      fr: 'Quels deux outils en ligne de commande permettent de vérifier l’adresse IP retournée par un serveur DNS ?',
+      en: 'Which two CLI tools verify the IP address returned by a DNS server?',
+    },
+    options: [
+      { fr: 'dig (Linux) et nslookup (Windows/Linux)', en: 'dig (Linux) and nslookup (Windows/Linux)' },
+      { fr: 'mkdir et rmdir', en: 'mkdir and rmdir' },
+      { fr: 'chmod et chown', en: 'chmod and chown' },
+      { fr: 'echo et cat', en: 'echo and cat' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Utilisés dans le TP DNS Spoofing pour observer la résolution du domaine fictif `lab.test`.',
+      en: 'Used in the DNS Spoofing lab to inspect resolution for the fictional `lab.test` domain.',
+    },
+    wrongHint: { fr: 'nslookup = Name Server Lookup.', en: 'nslookup = Name Server Lookup.' },
+    sourceRef: 'Presentation_DNS_Spoofing_corrigee.pptx, s.14',
+    difficulty: 1000 as const,
+  },
+  {
+    id: 'ex-q6',
+    islandId: 3,
+    concept: { fr: 'Outils de supervision DDoS', en: 'DDoS Monitoring Tools' },
+    prompt: {
+      fr: 'Dans le TP DoS/DDoS, que révèle une explosion de l’état TCP `SYN-RECV` dans la commande `ss` ?',
+      en: 'In the DoS/DDoS lab, what does a spike in TCP `SYN-RECV` states in `ss` indicate?',
+    },
+    options: [
+      { fr: 'Des connexions semi-ouvertes (SYN flood, couche 4)', en: 'Half-open connections (Layer 4 SYN flood)' },
+      { fr: 'Une mise à jour CSS réussie', en: 'A successful CSS update' },
+      { fr: 'Un disque plein à 100 %', en: 'A 100% full hard disk' },
+      { fr: 'Un écran débranché', en: 'An unplugged monitor' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'En temps normal `SYN-RECV` reste proche de 0. En attaque SYN flood, la table des connexions semi-ouvertes sature.',
+      en: 'Normally `SYN-RECV` stays near 0. Under a SYN flood, half-open entries explode.',
+    },
+    wrongHint: { fr: 'SYN-RECV correspond à la poignée de main TCP incomplète.', en: 'SYN-RECV marks an incomplete TCP handshake.' },
+    sourceRef: 'DoS_DDoS_UIT.pptx, s.17',
+    difficulty: 1200 as const,
+  },
+  {
+    id: 'ex-q7',
+    islandId: 4,
+    concept: { fr: 'Limite des VLAN', en: 'VLAN Limitation' },
+    prompt: {
+      fr: 'Pourquoi dit-on dans la présentation VLAN qu’« un VLAN n’est pas un pare-feu » ?',
+      en: 'Why does the VLAN presentation emphasize that “a VLAN is not a firewall”?',
+    },
+    options: [
+      { fr: 'Sans ACL ou pare-feu, le routage inter-VLAN laisse passer tout le trafic entre les VLAN', en: 'Without ACLs or a firewall, inter-VLAN routing allows all traffic between VLANs' },
+      { fr: 'Les VLAN ne fonctionnent que sur le Wi-Fi', en: 'VLANs only work over Wi-Fi' },
+      { fr: 'Un VLAN supprime automatiquement les virus', en: 'A VLAN automatically deletes viruses' },
+      { fr: 'Les VLAN interdisent l’usage d’IP', en: 'VLANs forbid IP addressing' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Le VLAN segmente au niveau 2 (broadcast). Pour contrôler les flux entre VLAN au niveau 3/7, il faut une ACL ou un pare-feu (ex. FortiGate).',
+      en: 'VLANs segment Layer 2 broadcasts. To filter traffic between VLANs, add ACLs or a firewall like FortiGate.',
+    },
+    wrongHint: { fr: 'Une fois un routeur branché, qui filtre les communications inter-VLAN ?', en: 'Once routed, what actually filters traffic between VLANs?' },
+    sourceRef: 'VLAN_Presentation.pptx, s.6',
+    difficulty: 1000 as const,
+  },
+  {
+    id: 'ex-q8',
+    islandId: 5,
+    concept: { fr: 'CSRF / XSRF', en: 'CSRF / XSRF' },
+    prompt: {
+      fr: 'En quoi consiste une attaque CSRF (Cross-Site Request Forgery) ?',
+      en: 'What does a CSRF (Cross-Site Request Forgery) attack do?',
+    },
+    options: [
+      { fr: 'Pousser le navigateur d’une victime connectée à exécuter une action privilégiée à son insu', en: 'Trick an authenticated victim’s browser into sending an unintended privileged action' },
+      { fr: 'Voler physiquement le câble Ethernet', en: 'Physically steal an Ethernet cable' },
+      { fr: 'Saturer le CPU avec un ventilateur', en: 'Overheat the CPU fan' },
+      { fr: 'Supprimer le BIOS', en: 'Wipe the BIOS' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Le cookie de session est envoyé automatiquement par le navigateur ; l’attribut `SameSite=Strict` et les jetons anti-CSRF bloquent l’attaque.',
+      en: 'Session cookies attach automatically; `SameSite=Strict` and anti-CSRF tokens defend against it.',
+    },
+    wrongHint: { fr: 'La victime possède déjà une session ouverte et clique sur un lien piégé.', en: 'The victim is already logged in and triggers a forged request.' },
+    sourceRef: 'cours_sécurité1_27.pdf, p.29 & p.37',
+    difficulty: 1200 as const,
+  },
+  {
+    id: 'ex-q9',
+    islandId: 5,
+    concept: { fr: 'XST & méthode HTTP TRACE', en: 'XST & HTTP TRACE' },
+    prompt: {
+      fr: 'Quelle méthode HTTP doit être désactivée sur le serveur pour empêcher le Cross-Site Tracing (XST) ?',
+      en: 'Which HTTP method should be disabled to prevent Cross-Site Tracing (XST)?',
+    },
+    options: [
+      { fr: 'TRACE', en: 'TRACE' },
+      { fr: 'GET', en: 'GET' },
+      { fr: 'POST', en: 'POST' },
+      { fr: 'HEAD', en: 'HEAD' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'HTTP TRACE renvoie la requête complète avec ses en-têtes, exposant potentiellement des informations sensibles malgré HttpOnly.',
+      en: 'HTTP TRACE echoes back request headers, potentially exposing sensitive values despite HttpOnly.',
+    },
+    wrongHint: { fr: 'Le « T » de XST signifie « Tracing ».', en: 'The “T” in XST stands for “Tracing.”' },
+    sourceRef: 'cours_sécurité1_27.pdf, p.35–36 & p.52',
+    difficulty: 1200 as const,
+  },
+  {
+    id: 'ex-q10',
+    islandId: 5,
+    concept: { fr: 'LFI / RFI & Null Byte', en: 'LFI / RFI & Null Byte' },
+    prompt: {
+      fr: 'Comment prévenir efficacement les attaques d’inclusion de fichiers (LFI/RFI) en PHP ?',
+      en: 'How do you effectively prevent Local/Remote File Inclusion (LFI/RFI) in PHP?',
+    },
+    options: [
+      { fr: 'Utiliser une liste blanche stricte, basename()/realpath() et désactiver allow_url_include', en: 'Use strict whitelists, basename()/realpath(), and disable allow_url_include' },
+      { fr: 'Activer allow_url_include pour tout le monde', en: 'Enable allow_url_include globally' },
+      { fr: 'Passer les chemins complets dans l’URL', en: 'Pass full filesystem paths in URLs' },
+      { fr: 'Afficher les erreurs PHP en production', en: 'Display raw PHP errors in production' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Ne jamais inclure dynamiquement une entrée utilisateur brute ; valider par liste blanche et bloquer l’inclusion distante.',
+      en: 'Never include raw user input dynamically; enforce whitelists and disable remote includes.',
+    },
+    wrongHint: { fr: 'Bloque la navigation `../` et les URL distantes.', en: 'Block `../` traversal and remote URLs.' },
+    sourceRef: 'cours_sécurité1_27.pdf, p.39–42',
+    difficulty: 1200 as const,
+  },
+  {
+    id: 'ex-q11',
+    islandId: 6,
+    concept: { fr: 'Signalement précoce (ISO A.6.8)', en: 'Early Reporting (ISO A.6.8)' },
+    prompt: {
+      fr: 'Dans le référentiel ISO/IEC 27001:2022, quel est l’avantage majeur de la mesure A.6.8 (déclaration des événements) ?',
+      en: 'In ISO/IEC 27001:2022, what is the key benefit of control A.6.8 (event reporting)?',
+    },
+    options: [
+      { fr: 'Permettre aux employés de signaler rapidement toute anomalie sans crainte, réduisant le MTTD', en: 'Enable fast, blame-free reporting of anomalies, cutting MTTD dramatically' },
+      { fr: 'Cacher les incidents pendant une semaine', en: 'Hide incidents for a full week' },
+      { fr: 'Supprimer les journaux d’accès', en: 'Delete access logs' },
+      { fr: 'Remplacer toutes les sauvegardes', en: 'Replace all backups' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Dans le scénario fictif EST Kénitra (vendredi → lundi), ne pas signaler une pièce jointe a transformé un incident mineur en crise P1.',
+      en: 'In the fictional EST Kénitra scenario, staying silent turned a minor click into a Monday P1 crisis.',
+    },
+    wrongHint: { fr: 'Plus on signale tôt, plus vite le SOC intervient.', en: 'Earlier reporting lets the SOC respond faster.' },
+    sourceRef: 'Presentation_Cyber_avec_jeu.pptx, s.15 & s.22',
+    difficulty: 1000 as const,
+  },
+];
+
+// Full pool: 50 verified bilingual questions!
+export const ALL_QUESTIONS = [
+  ...ISLANDS.flatMap((i) => i.questions),
+  ...EXTRA_COURSE_QUESTIONS,
+];
 
 export const MEMORY_PAIRS_BILINGUAL = [
   {

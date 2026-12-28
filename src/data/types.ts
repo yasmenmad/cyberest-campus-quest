@@ -99,7 +99,7 @@ export interface CaseFile {
   color: string;
   summary: LText;
   disclosureNote?: LText;
-  comicPanels: { title: LText; caption: LText; emoji: string }[];
+  comicPanels: { title: LText; caption: LText }[];
   timeline: { time: LText; event: LText }[];
   decision: {
     question: LText;
@@ -125,7 +125,6 @@ export interface BadgeDef {
   id: string;
   name: LText;
   desc: LText;
-  emoji: string;
   color: string;
 }
 
