@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { MEMORY_PAIRS_BILINGUAL } from '../../data/curriculum';
 import { Lang } from '../../data/types';
 import { audio } from '../../engine/audio';
-import { RotateCcw, Shield, Trophy } from 'lucide-react';
+import { Lightbulb, RotateCcw, Shield, Trophy } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 
 interface CardItem {
@@ -76,7 +76,7 @@ export const MemoryMatchGame: React.FC<{ lang: Lang }> = ({ lang }) => {
         if (nextMatched.length === MEMORY_PAIRS_BILINGUAL.length) {
           audio.victory();
           unlockBadge('badge-memory');
-          showToast(lang === 'fr' ? '🧠 Badge « Mémoire Cyber » débloqué !' : '🧠 “Cyber Memory” badge unlocked!', 'good');
+          showToast(lang === 'fr' ? 'Badge « Mémoire Cyber » débloqué !' : '“Cyber Memory” badge unlocked!', 'good');
         }
       }, 450);
     } else {
@@ -156,8 +156,9 @@ export const MemoryMatchGame: React.FC<{ lang: Lang }> = ({ lang }) => {
       </div>
 
       {msg && !won && (
-        <div className="gloss-card p-4 text-center font-bold text-sm" style={{ color: 'var(--brand)' }}>
-          💡 {msg}
+        <div className="gloss-card p-4 text-center font-bold text-sm flex items-center justify-center gap-2" style={{ color: 'var(--brand)' }}>
+          <Lightbulb size={16} color="#FFB020" />
+          {msg}
         </div>
       )}
 

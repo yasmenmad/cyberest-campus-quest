@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lang } from '../../data/types';
 import { audio } from '../../engine/audio';
-import { CheckCircle2, EyeOff, FileCheck, Server } from 'lucide-react';
+import { CheckCircle2, EyeOff, FileCheck, Server, Star, XCircle } from 'lucide-react';
 
 interface Props {
   lang: Lang;
@@ -108,8 +108,21 @@ export const CiaSorterGame: React.FC<Props> = ({ lang, onComplete, onBack }) => 
           {lang === 'fr' ? `Triade CID · ${idx + 1}/${ITEMS.length}` : `CIA Triad · ${idx + 1}/${ITEMS.length}`}
         </span>
         <span className="pill-badge" style={{ background: '#FFF3D1', color: '#92400E' }}>
-          ★ {score}
+          <Star size={13} fill="#D97706" color="#D97706" /> {score}
         </span>
+      </div>
+
+      {/* Live Visual CIA Triangle Indicator */}
+      <div className="flex justify-center">
+        <svg viewBox="0 0 260 110" className="w-60 h-24">
+          <polygon points="130,10 20,98 240,98" fill="rgba(109,74,255,0.08)" stroke="rgba(109,74,255,0.35)" strokeWidth="2.5" />
+          <circle cx="130" cy="14" r="14" fill={picked && item.pillar === 'C' ? '#6D4AFF' : '#E2E8F0'} stroke="#fff" strokeWidth="2.5" />
+          <text x="130" y="19" textAnchor="middle" fontSize="12" fontWeight="900" fill={picked && item.pillar === 'C' ? '#fff' : '#475569'}>C</text>
+          <circle cx="24" cy="94" r="14" fill={picked && item.pillar === 'I' ? '#22C1F5' : '#E2E8F0'} stroke="#fff" strokeWidth="2.5" />
+          <text x="24" y="99" textAnchor="middle" fontSize="12" fontWeight="900" fill={picked && item.pillar === 'I' ? '#fff' : '#475569'}>I</text>
+          <circle cx="236" cy="94" r="14" fill={picked && item.pillar === 'A' ? '#FF8A3D' : '#E2E8F0'} stroke="#fff" strokeWidth="2.5" />
+          <text x="236" y="99" textAnchor="middle" fontSize="12" fontWeight="900" fill={picked && item.pillar === 'A' ? '#fff' : '#475569'}>{lang === 'fr' ? 'D' : 'A'}</text>
+        </svg>
       </div>
 
       <div className="gloss-card p-7 text-center">
@@ -121,10 +134,7 @@ export const CiaSorterGame: React.FC<Props> = ({ lang, onComplete, onBack }) => 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button
             className="game-btn secondary flex-col py-5"
-            style={{
-              borderColor:
-                picked && item.pillar === 'C' ? '#16C784' : picked === 'C' ? '#FF4D6A' : '#6D4AFF44',
-            }}
+            style={{ borderColor: picked && item.pillar === 'C' ? '#16C784' : picked === 'C' ? '#FF4D6A' : '#6D4AFF44' }}
             onClick={() => choose('C')}
           >
             <EyeOff size={26} color="#6D4AFF" />
@@ -132,10 +142,7 @@ export const CiaSorterGame: React.FC<Props> = ({ lang, onComplete, onBack }) => 
           </button>
           <button
             className="game-btn secondary flex-col py-5"
-            style={{
-              borderColor:
-                picked && item.pillar === 'I' ? '#16C784' : picked === 'I' ? '#FF4D6A' : '#22C1F544',
-            }}
+            style={{ borderColor: picked && item.pillar === 'I' ? '#16C784' : picked === 'I' ? '#FF4D6A' : '#22C1F544' }}
             onClick={() => choose('I')}
           >
             <FileCheck size={26} color="#22C1F5" />
@@ -143,10 +150,7 @@ export const CiaSorterGame: React.FC<Props> = ({ lang, onComplete, onBack }) => 
           </button>
           <button
             className="game-btn secondary flex-col py-5"
-            style={{
-              borderColor:
-                picked && item.pillar === 'A' ? '#16C784' : picked === 'A' ? '#FF4D6A' : '#FF8A3D44',
-            }}
+            style={{ borderColor: picked && item.pillar === 'A' ? '#16C784' : picked === 'A' ? '#FF4D6A' : '#FF8A3D44' }}
             onClick={() => choose('A')}
           >
             <Server size={26} color="#FF8A3D" />
@@ -162,14 +166,11 @@ export const CiaSorterGame: React.FC<Props> = ({ lang, onComplete, onBack }) => 
               border: `2px solid ${picked === item.pillar ? '#16C784' : '#FF4D6A'}`,
             }}
           >
-            <p className="font-bold mb-2">
+            <p className="font-bold mb-2 flex items-center gap-1.5">
+              {picked === item.pillar ? <CheckCircle2 size={18} color="#16C784" /> : <XCircle size={18} color="#FF4D6A" />}
               {picked === item.pillar
-                ? lang === 'fr'
-                  ? '✅ Exact !'
-                  : '✅ Correct!'
-                : lang === 'fr'
-                ? '❌ Pas tout à fait'
-                : '❌ Not quite'}
+                ? lang === 'fr' ? 'Exact !' : 'Correct!'
+                : lang === 'fr' ? 'Pas tout à fait' : 'Not quite'}
             </p>
             <p className="text-sm mb-3">{item.why[lang]}</p>
             <button className="game-btn" onClick={next}>

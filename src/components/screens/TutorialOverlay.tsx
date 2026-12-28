@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { useGameStore } from '../../store/useGameStore';
 import { CharacterAvatar } from '../ui/CharacterAvatar';
 import { audio } from '../../engine/audio';
-import { Sparkles, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Moon, Rocket, ShieldCheck, Sparkles } from 'lucide-react';
+import { FlagEN, FlagFR } from '../ui/Visuals';
 
 export const TutorialOverlay: React.FC = () => {
   const { lang, setLang, heroGender, setHeroGender, heroName, setHeroName, completeTutorial } = useGameStore();
@@ -37,13 +38,13 @@ export const TutorialOverlay: React.FC = () => {
                   audio.click();
                   setLang(l);
                 }}
-                className="px-3 py-1.5 rounded-full text-xs font-black transition"
+                className="px-3 py-1.5 rounded-full text-xs font-black transition inline-flex items-center gap-1.5"
                 style={{
                   background: lang === l ? '#6D4AFF' : 'var(--bg-soft)',
                   color: lang === l ? '#fff' : 'var(--text-main)',
                 }}
               >
-                {l === 'fr' ? '🇫🇷 FR' : '🇬🇧 EN'}
+                {l === 'fr' ? <><FlagFR size={15} /> FR</> : <><FlagEN size={15} /> EN</>}
               </button>
             ))}
           </div>
@@ -147,13 +148,11 @@ export const TutorialOverlay: React.FC = () => {
                   border: `2px solid ${answered ? '#16C784' : '#FF4D6A'}`,
                 }}
               >
-                {answered
-                  ? lang === 'fr'
-                    ? '✅ Touché ! Tu as gagné +40 pièces et +50 XP !'
-                    : '✅ Direct hit! You earned +40 coins and +50 XP!'
-                  : lang === 'fr'
-                  ? '⚠️ Oups, l’urgence est le piège n°1 ! Réessaie le bouton vert.'
-                  : '⚠️ Oops, urgency is trap #1! Try the green button.'}
+                {answered ? (
+                  <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={16} color="#16C784" />{lang === 'fr' ? 'Touché ! Tu as gagné +40 pièces et +50 XP !' : 'Direct hit! You earned +40 coins and +50 XP!'}</span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5"><AlertTriangle size={16} color="#FF4D6A" />{lang === 'fr' ? 'Oups, l’urgence est le piège n°1 ! Réessaie le bouton vert.' : 'Oops, urgency is trap #1! Try the green button.'}</span>
+                )}
               </div>
             )}
 
@@ -171,10 +170,11 @@ export const TutorialOverlay: React.FC = () => {
             <h2 className="text-2xl font-display font-bold">
               {lang === 'fr' ? `Prêt(e), ${heroName} ?` : `Ready, ${heroName}?`}
             </h2>
-            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-sm inline-flex items-center justify-center gap-1.5 flex-wrap" style={{ color: 'var(--text-muted)' }}>
+              <Moon size={14} color="#6D4AFF" />
               {lang === 'fr'
-                ? 'Îles 1 & 2 débloquées dès le départ. Utilise le mode 🌙 Nuit pour tester l’Alerte Rouge !'
-                : 'Islands 1 & 2 are unlocked right away. Toggle 🌙 Night for Red Alert mode!'}
+                ? 'Îles 1 & 2 débloquées dès le départ. Active le mode Nuit pour tester l’Alerte Rouge !'
+                : 'Islands 1 & 2 are unlocked right away. Toggle Night mode for Red Alert!'}
             </p>
             <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
               {lang === 'fr'
@@ -182,7 +182,8 @@ export const TutorialOverlay: React.FC = () => {
                 : 'Note: all campus attacks in the EST Kénitra story are FICTIONAL and purely educational.'}
             </p>
             <button className="game-btn amber w-full" onClick={finish}>
-              {lang === 'fr' ? '🚀 Lancer ma quête (+40 pièces)' : '🚀 Start My Quest (+40 coins)'}
+              <Rocket size={16} />
+              {lang === 'fr' ? 'Lancer ma quête (+40 pièces)' : 'Start My Quest (+40 coins)'}
             </button>
           </div>
         )}

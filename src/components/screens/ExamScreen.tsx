@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ALL_QUESTIONS, ISLANDS } from '../../data/curriculum';
 import { useGameStore } from '../../store/useGameStore';
 import { audio } from '../../engine/audio';
-import { ClipboardCheck, Printer, RotateCcw } from 'lucide-react';
+import { Check, ClipboardCheck, FileText, Lightbulb, Printer, RotateCcw } from 'lucide-react';
 
 export const ExamScreen: React.FC = () => {
   const { lang, wrongQuestionIds, recordAnswer, bkt, heroName } = useGameStore();
@@ -56,8 +56,9 @@ export const ExamScreen: React.FC = () => {
       {/* Printable Weak Points Sheet (visible on print + preview card) */}
       <div className="gloss-card p-6 space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <h3 className="font-display font-bold text-lg">
-            {lang === 'fr' ? `📄 Fiche Points Faibles — ${heroName}` : `📄 Weak-Points Sheet — ${heroName}`}
+          <h3 className="font-display font-bold text-lg inline-flex items-center gap-2">
+            <FileText size={18} color="#6D4AFF" />
+            {lang === 'fr' ? `Fiche Points Faibles — ${heroName}` : `Weak-Points Sheet — ${heroName}`}
           </h3>
           <span className="pill-badge text-xs">
             {weakQuestions.length} {lang === 'fr' ? 'notion(s) à revoir' : 'item(s) to review'}
@@ -76,8 +77,8 @@ export const ExamScreen: React.FC = () => {
                 <div className="font-bold mb-1">
                   [{ISLANDS[q.islandId]?.name[lang]}] {q.prompt[lang]}
                 </div>
-                <div style={{ color: '#0A7D52' }} className="font-bold">
-                  ✓ {q.options[q.correctIndex][lang]}
+                <div style={{ color: '#0A7D52' }} className="font-bold inline-flex items-center gap-1">
+                  <Check size={13} /> {q.options[q.correctIndex][lang]}
                 </div>
                 <div style={{ color: 'var(--text-muted)' }} className="mt-0.5">
                   {q.explanation[lang]} ({q.sourceRef})
@@ -168,8 +169,8 @@ export const ExamScreen: React.FC = () => {
                 })}
               </div>
               {finished && (
-                <p className="text-xs font-semibold pt-1" style={{ color: 'var(--text-muted)' }}>
-                  💡 {q.explanation[lang]}
+                <p className="text-xs font-semibold pt-1 inline-flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
+                  <Lightbulb size={13} color="#FFB020" /> {q.explanation[lang]}
                 </p>
               )}
             </div>

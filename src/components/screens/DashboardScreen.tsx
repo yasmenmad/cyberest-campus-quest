@@ -45,7 +45,7 @@ export const DashboardScreen: React.FC = () => {
     <div className="max-w-5xl mx-auto space-y-5 pb-24">
       <div className="text-center space-y-1">
         <h2 className="text-3xl font-display font-bold">
-          {lang === 'fr' ? '📊 Tableau de bord (données réelles mesurées)' : '📊 Mastery Dashboard (Real Measured Data)'}
+          {lang === 'fr' ? 'Tableau de bord (données réelles mesurées)' : 'Mastery Dashboard (Real Measured Data)'}
         </h2>
         <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
           {lang === 'fr'
@@ -125,8 +125,8 @@ export const DashboardScreen: React.FC = () => {
           {/* Next Mission Card */}
           {nextMission && (
             <div className="gloss-card p-5 space-y-3">
-              <span className="pill-badge text-xs" style={{ background: '#F0E4FF', color: '#6D4AFF' }}>
-                {lang === 'fr' ? '🎯 Prochaine mission recommandée' : '🎯 Recommended Next Mission'}
+              <span className="pill-badge text-xs inline-flex items-center gap-1" style={{ background: '#F0E4FF', color: '#6D4AFF' }}>
+                <Target size={13} /> {lang === 'fr' ? 'Prochaine mission recommandée' : 'Recommended Next Mission'}
               </span>
               <h3 className="text-xl font-display font-bold">{nextMission.name[lang]}</h3>
               <p className="text-sm" style={{ color: 'var(--text-muted)' }}>

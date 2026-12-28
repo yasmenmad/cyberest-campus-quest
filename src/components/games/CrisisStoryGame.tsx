@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lang } from '../../data/types';
 import { audio } from '../../engine/audio';
-import { AlertTriangle, CheckCircle2, Clock } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, Star } from 'lucide-react';
 
 interface Props {
   lang: Lang;
@@ -88,7 +88,7 @@ export const CrisisStoryGame: React.FC<Props> = ({ lang, onComplete, onBack }) =
         <span className="pill-badge" style={{ background: '#FFFAD6', color: '#854D0E' }}>
           <Clock size={14} /> {s.time[lang]}
         </span>
-        <span className="pill-badge">★ {score}/{STEPS.length}</span>
+        <span className="pill-badge"><Star size={13} fill="#FACC15" color="#B45309" /> {score}/{STEPS.length}</span>
       </div>
 
       <div className="gloss-card p-6 space-y-4">

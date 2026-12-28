@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lang } from '../../data/types';
 import { audio } from '../../engine/audio';
-import { CheckCircle2, Network, Shield } from 'lucide-react';
+import { CheckCircle2, Network, Shield, ShieldCheck } from 'lucide-react';
 
 interface Props {
   lang: Lang;
@@ -12,8 +12,8 @@ interface Props {
 export const NetworkLabGame: React.FC<Props> = ({ lang, onComplete, onBack }) => {
   const [ports, setPorts] = useState({
     pcIT: 'vlan10',
-    pcCompta: 'vlan10', // should be vlan20
-    uplink: 'access', // should be trunk
+    pcCompta: 'vlan10',
+    uplink: 'access',
   });
   const [fw, setFw] = useState({
     srcintf: 'lan',
@@ -26,10 +26,11 @@ export const NetworkLabGame: React.FC<Props> = ({ lang, onComplete, onBack }) =>
 
   const vlanOk = ports.pcIT === 'vlan10' && ports.pcCompta === 'vlan20' && ports.uplink === 'trunk';
   const fwOk = fw.srcintf === 'lan' && fw.dstintf === 'wan1' && fw.service === 'HTTPS' && fw.logs && fw.action === 'accept';
+  const allOk = vlanOk && fwOk;
 
   const validate = () => {
     setChecked(true);
-    if (vlanOk && fwOk) {
+    if (allOk) {
       audio.victory();
       onComplete(10);
     } else {
@@ -38,7 +39,79 @@ export const NetworkLabGame: React.FC<Props> = ({ lang, onComplete, onBack }) =>
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div className="max-w-4xl mx-auto space-y-5">
+      {/* LIVE Interactive SVG Network Topology */}
+      <div className="gloss-card p-5 overflow-hidden" style={{ background: 'linear-gradient(145deg, #0F172A, #1E1B4B)' }}>
+        <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
+          <span className="pill-badge text-xs" style={{ background: 'rgba(255,255,255,0.12)', color: '#E2E8F0', borderColor: 'rgba(255,255,255,0.18)' }}>
+            {lang === 'fr' ? 'Topologie en direct — change les règles ci-dessous !' : 'Live Topology — watch cables react as you edit!'}
+          </span>
+          <span
+            className="pill-badge text-xs"
+            style={{
+              background: allOk ? 'rgba(22,199,132,0.22)' : 'rgba(250,204,21,0.2)',
+              color: allOk ? '#34D399' : '#FDE047',
+              border: 'none',
+            }}
+          >
+            {allOk ? (lang === 'fr' ? 'ARCHITECTURE SÉCURISÉE' : 'HARDENED TOPOLOGY') : (lang === 'fr' ? 'EN COURS' : 'TUNING...')}
+          </span>
+        </div>
+
+        <svg viewBox="0 0 760 210" className="w-full h-auto">
+          {/* Links */}
+          <line x1="120" y1="62" x2="290" y2="105" stroke={ports.pcIT === 'vlan10' ? '#38BDF8' : '#F59E0B'} strokeWidth="5" strokeLinecap="round" />
+          <line x1="120" y1="150" x2="290" y2="105" stroke={ports.pcCompta === 'vlan20' ? '#A855F7' : '#FF4D6A'} strokeWidth="5" strokeDasharray={ports.pcCompta === 'vlan20' ? undefined : '8 6'} strokeLinecap="round" />
+          <line x1="350" y1="105" x2="500" y2="105" stroke={ports.uplink === 'trunk' ? '#16C784' : '#FF4D6A'} strokeWidth="7" strokeDasharray={ports.uplink === 'trunk' ? '10 6' : undefined} strokeLinecap="round">
+            {ports.uplink === 'trunk' && <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite" />}
+          </line>
+          <line x1="560" y1="105" x2="680" y2="105" stroke={fwOk ? '#16C784' : fw.service === 'ALL' ? '#F59E0B' : '#FF4D6A'} strokeWidth="6" strokeDasharray="8 6">
+            <animate attributeName="stroke-dashoffset" from="28" to="0" dur="1s" repeatCount="indefinite" />
+          </line>
+
+          {/* PC0 IT */}
+          <g transform="translate(30,32)">
+            <rect width="120" height="58" rx="14" fill="#1E293B" stroke="#38BDF8" strokeWidth="3" />
+            <text x="60" y="25" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">PC0 · IT</text>
+            <text x="60" y="44" textAnchor="middle" fill="#7DD3FC" fontSize="10" fontFamily="monospace">{ports.pcIT.toUpperCase()}</text>
+          </g>
+
+          {/* PC2 Compta */}
+          <g transform="translate(30,120)">
+            <rect width="120" height="58" rx="14" fill="#1E293B" stroke={ports.pcCompta === 'vlan20' ? '#A855F7' : '#FF4D6A'} strokeWidth="3" />
+            <text x="60" y="25" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">PC2 · Compta</text>
+            <text x="60" y="44" textAnchor="middle" fill={ports.pcCompta === 'vlan20' ? '#D8B4FE' : '#FDA4AF'} fontSize="10" fontFamily="monospace">
+              {ports.pcCompta.toUpperCase()}
+            </text>
+          </g>
+
+          {/* Switch */}
+          <g transform="translate(260,72)">
+            <rect width="120" height="66" rx="14" fill="#312E81" stroke="#818CF8" strokeWidth="3" />
+            <text x="60" y="28" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">Cisco 2960</text>
+            <text x="60" y="48" textAnchor="middle" fill="#C7D2FE" fontSize="10" fontFamily="monospace">
+              {ports.uplink === 'trunk' ? 'TRUNK 802.1Q' : 'ACCESS (!)'}
+            </text>
+          </g>
+
+          {/* FortiGate */}
+          <g transform="translate(470,68)">
+            <rect width="120" height="74" rx="14" fill="#064E3B" stroke={fwOk ? '#16C784' : '#FACC15'} strokeWidth="3" />
+            <text x="60" y="28" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">FortiGate</text>
+            <text x="60" y="46" textAnchor="middle" fill="#A7F3D0" fontSize="10" fontFamily="monospace">{fw.service}</text>
+            <text x="60" y="61" textAnchor="middle" fill={fw.logs ? '#6EE7B7' : '#FCA5A5'} fontSize="9" fontFamily="monospace">
+              LOG: {fw.logs ? 'ON' : 'OFF'}
+            </text>
+          </g>
+
+          {/* Internet */}
+          <g transform="translate(650,76)">
+            <circle cx="42" cy="29" r="30" fill="#1D4ED8" stroke="#60A5FA" strokeWidth="3" />
+            <text x="42" y="33" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="800">WAN</text>
+          </g>
+        </svg>
+      </div>
+
       {/* VLAN Switch Builder */}
       <div className="gloss-card p-6 space-y-4">
         <h3 className="text-xl font-display font-bold flex items-center gap-2">
@@ -119,7 +192,6 @@ export const NetworkLabGame: React.FC<Props> = ({ lang, onComplete, onBack }) =>
           </label>
         </div>
 
-        {/* Live CLI preview */}
         <pre className="p-4 rounded-2xl text-xs font-mono overflow-x-auto" style={{ background: '#0F172A', color: '#A7F3D0' }}>
 {`config firewall policy
   edit 1
@@ -146,19 +218,22 @@ end`}
 
         {checked && (
           <div
-            className="p-4 rounded-2xl text-sm font-bold"
+            className="p-4 rounded-2xl text-sm font-bold flex items-center gap-2.5"
             style={{
-              background: vlanOk && fwOk ? 'rgba(22,199,132,0.16)' : 'rgba(255,176,32,0.18)',
-              border: `2px solid ${vlanOk && fwOk ? '#16C784' : '#FFB020'}`,
+              background: allOk ? 'rgba(22,199,132,0.16)' : 'rgba(255,176,32,0.18)',
+              border: `2px solid ${allOk ? '#16C784' : '#FFB020'}`,
             }}
           >
-            {vlanOk && fwOk
-              ? lang === 'fr'
-                ? '🏆 Bravo ! PC Compta isolé dans VLAN 20, lien Trunk 802.1Q actif, règle FortiGate limitée à HTTPS avec logs activés !'
-                : '🏆 Awesome! Accounting isolated in VLAN 20, 802.1Q Trunk active, FortiGate restricted to HTTPS with logging ON!'
-              : lang === 'fr'
-              ? `Indice : ${!vlanOk ? 'mets PC Compta en VLAN 20 et le lien Switch↔Routeur en Trunk 802.1Q. ' : ''}${!fwOk ? 'Sur FortiGate, limite le service à HTTPS et active les logs !' : ''}`
-              : `Hint: ${!vlanOk ? 'put PC2 in VLAN 20 and the Switch↔Router uplink as Trunk 802.1Q. ' : ''}${!fwOk ? 'On FortiGate, restrict service to HTTPS and enable logging!' : ''}`}
+            {allOk && <ShieldCheck size={20} color="#16C784" className="shrink-0" />}
+            <span>
+              {allOk
+                ? lang === 'fr'
+                  ? 'Bravo ! PC Compta isolé dans VLAN 20, lien Trunk 802.1Q actif, FortiGate limité à HTTPS avec logs activés.'
+                  : 'Awesome! Accounting isolated in VLAN 20, 802.1Q Trunk active, FortiGate restricted to HTTPS with logging ON.'
+                : lang === 'fr'
+                ? `Indice : ${!vlanOk ? 'mets PC Compta en VLAN 20 et le lien Switch↔Routeur en Trunk 802.1Q. ' : ''}${!fwOk ? 'Sur FortiGate, limite le service à HTTPS et active les logs !' : ''}`
+                : `Hint: ${!vlanOk ? 'put PC2 in VLAN 20 and the Switch↔Router uplink as Trunk 802.1Q. ' : ''}${!fwOk ? 'On FortiGate, restrict service to HTTPS and enable logging!' : ''}`}
+            </span>
           </div>
         )}
       </div>

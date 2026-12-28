@@ -10,6 +10,7 @@ import {
   Flame,
   Gamepad2,
   Layers,
+  Lock,
   Map as MapIcon,
   Moon,
   Shield,
@@ -20,12 +21,14 @@ import {
   User,
   Volume2,
   VolumeX,
+  Zap,
 } from 'lucide-react';
 import { ISLANDS } from './data/curriculum';
 import { useGameStore } from './store/useGameStore';
 import { audio } from './engine/audio';
 import { CampusWorld3D } from './components/three/CampusWorld3D';
 import { CharacterAvatar } from './components/ui/CharacterAvatar';
+import { FlagEN, FlagFR, StarRow } from './components/ui/Visuals';
 import { TutorialOverlay } from './components/screens/TutorialOverlay';
 import { BattleArena } from './components/screens/BattleArena';
 import { CaseFilesScreen } from './components/screens/CaseFilesScreen';
@@ -67,6 +70,7 @@ export function App() {
     coins,
     streak,
     stars,
+    bkt,
     currentIsland,
     equipped,
     isIslandUnlocked,
@@ -107,8 +111,8 @@ export function App() {
       audio.wrong();
       showToast(
         lang === 'fr'
-          ? `🔒 Termine d’abord l’île ${id} pour débloquer celle-ci !`
-          : `🔒 Clear Island ${id} first to unlock this one!`,
+          ? `Termine d’abord l’île ${id} pour débloquer celle-ci !`
+          : `Clear Island ${id} first to unlock this one!`,
         'bad'
       );
       return;
@@ -123,8 +127,8 @@ export function App() {
       markMiniGameCleared(island.id, activeMiniGame || 'game', 35, 60);
       showToast(
         lang === 'fr'
-          ? `🎮 Mini-jeu validé (${score} pts) · +35 pièces & +60 XP !`
-          : `🎮 Mini-game cleared (${score} pts) · +35 coins & +60 XP!`,
+          ? `Mini-jeu validé (${score} pts) · +35 pièces & +60 XP !`
+          : `Mini-game cleared (${score} pts) · +35 coins & +60 XP!`,
         'good'
       );
     };
@@ -179,7 +183,7 @@ export function App() {
         {/* Live Stats */}
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="pill-badge text-xs" style={{ background: 'rgba(109,74,255,0.12)', color: 'var(--brand)' }}>
-            ⚡ {xp} XP
+            <Zap size={13} /> {xp} XP
           </span>
           <span className="pill-badge text-xs" style={{ background: 'rgba(255,176,32,0.16)' }}>
             <Coins size={13} color="#D97706" /> {coins}
@@ -204,13 +208,14 @@ export function App() {
                   audio.click();
                   setLang(l);
                 }}
-                className="px-2.5 py-1 rounded-full text-[11px] font-black transition"
+                className="px-2.5 py-1 rounded-full text-[11px] font-black transition inline-flex items-center gap-1"
                 style={{
                   background: lang === l ? '#6D4AFF' : 'transparent',
                   color: lang === l ? '#fff' : 'var(--text-muted)',
                 }}
                 title={l === 'fr' ? 'Passer en français' : 'Switch to English'}
               >
+                {l === 'fr' ? <FlagFR size={13} /> : <FlagEN size={13} />}
                 {l.toUpperCase()}
               </button>
             ))}
@@ -250,7 +255,7 @@ export function App() {
             onClick={() => setReducedMotion(!reducedMotion)}
             title={lang === 'fr' ? 'Réduire les animations' : 'Reduced Motion'}
           >
-            {reducedMotion ? 'RM✓' : 'FX'}
+            {reducedMotion ? 'RM' : 'FX'}
           </button>
         </div>
       </header>
@@ -294,6 +299,7 @@ export function App() {
               lang={lang}
               currentIsland={currentIsland}
               stars={stars}
+              bkt={bkt}
               nightMode={nightMode}
               lowGraphics={lowGraphics}
               equipped={equipped}
@@ -323,8 +329,8 @@ export function App() {
                       >
                         {isl.number}
                       </span>
-                      <span className="text-xs font-bold" style={{ color: '#F59E0B' }}>
-                        {s > 0 ? '★'.repeat(s) + '☆'.repeat(3 - s) : open ? (lang === 'fr' ? 'Jouable' : 'Play') : '🔒'}
+                      <span className="text-xs font-bold inline-flex items-center gap-1" style={{ color: '#F59E0B' }}>
+                        {s > 0 ? <StarRow count={s} size={13} /> : open ? (lang === 'fr' ? 'Jouable' : 'Play') : <Lock size={14} color="#64748B" />}
                       </span>
                     </div>
                     <div className="font-display font-bold text-sm">{isl.name[lang]}</div>
@@ -351,8 +357,8 @@ export function App() {
                     {lang === 'fr' ? `Île ${island.number}` : `Island ${island.number}`} · {island.place[lang]}
                   </span>
                   <h2 className="text-3xl font-display font-bold">{island.name[lang]}</h2>
-                  <p className="text-xs font-mono mt-1" style={{ color: 'var(--text-muted)' }}>
-                    📚 {island.sourceSummary}
+                  <p className="text-xs font-mono mt-1 inline-flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
+                    <BookOpen size={13} /> {island.sourceSummary}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -444,8 +450,8 @@ export function App() {
                       ? `${island.questions.length} questions · Coffre : +${island.chestReward.coins} pièces & dossier réel`
                       : `${island.questions.length} questions · Chest: +${island.chestReward.coins} coins & real case file`}
                   </p>
-                  <span className="text-xs font-black">
-                    {lang === 'fr' ? '⚔️ Combattre →' : '⚔️ Fight Boss →'}
+                  <span className="text-xs font-black inline-flex items-center gap-1">
+                    <Swords size={13} /> {lang === 'fr' ? 'Combattre →' : 'Fight Boss →'}
                   </span>
                 </button>
               </div>

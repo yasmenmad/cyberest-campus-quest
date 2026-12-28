@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { CASE_FILES } from '../../data/caseFiles';
 import { useGameStore } from '../../store/useGameStore';
+import { ComicSceneArt } from '../ui/Visuals';
 import { audio } from '../../engine/audio';
-import { ExternalLink, Lock, ShieldAlert } from 'lucide-react';
+import { BookOpen, ExternalLink, HelpCircle, Lightbulb, Lock, MapPin, ShieldAlert } from 'lucide-react';
 
 export const CaseFilesScreen: React.FC = () => {
   const { lang, unlockedCases } = useGameStore();
@@ -15,8 +16,9 @@ export const CaseFilesScreen: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-5 pb-24">
       <div className="text-center space-y-1">
-        <h2 className="text-3xl font-display font-bold">
-          {lang === 'fr' ? '🗂️ Dossiers d’attaques réelles vérifiés' : '🗂️ Verified Real-World Case Files'}
+        <h2 className="text-3xl font-display font-bold inline-flex items-center justify-center gap-2.5">
+          <BookOpen color="#6D4AFF" size={28} />
+          {lang === 'fr' ? 'Dossiers d’attaques réelles vérifiés' : 'Verified Real-World Case Files'}
         </h2>
         <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
           {lang === 'fr'
@@ -59,8 +61,8 @@ export const CaseFilesScreen: React.FC = () => {
               {active.attackType[lang]} · {active.year}
             </span>
             <h3 className="text-2xl font-display font-bold">{active.title[lang]}</h3>
-            <p className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
-              📍 {active.location[lang]}
+            <p className="text-xs font-bold inline-flex items-center gap-1 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+              <MapPin size={12} /> {active.location[lang]}
             </p>
           </div>
           {!isUnlocked && (
@@ -79,17 +81,17 @@ export const CaseFilesScreen: React.FC = () => {
           </div>
         )}
 
-        {/* Comic Strip Panels */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {active.comicPanels.map((panel) => (
+        {/* Illustrated Custom Vector Comic Strip Panels */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          {active.comicPanels.map((panel, pIdx) => (
             <div
               key={panel.title.fr}
-              className="p-4 rounded-2xl text-center space-y-2"
+              className="p-3.5 rounded-2xl text-center space-y-2.5"
               style={{ background: 'var(--bg-soft)', border: '2px solid var(--border-card)' }}
             >
-              <div className="text-4xl">{panel.emoji}</div>
+              <ComicSceneArt caseId={active.id} panelIndex={pIdx} color={active.color} />
               <div className="font-display font-bold text-sm">{panel.title[lang]}</div>
-              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{panel.caption[lang]}</p>
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>{panel.caption[lang]}</p>
             </div>
           ))}
         </div>
@@ -113,8 +115,9 @@ export const CaseFilesScreen: React.FC = () => {
 
         {/* Interactive What would you do? */}
         <div className="p-5 rounded-2xl space-y-3" style={{ background: 'var(--bg-soft)', border: '1.5px solid var(--border-card)' }}>
-          <h4 className="font-display font-bold text-base">
-            {lang === 'fr' ? '🤔 Que ferais-tu ?' : '🤔 What would you do?'}
+          <h4 className="font-display font-bold text-base inline-flex items-center gap-2">
+            <HelpCircle size={18} color={active.color} />
+            {lang === 'fr' ? 'Que ferais-tu ?' : 'What would you do?'}
           </h4>
           <p className="text-sm">{active.decision.question[lang]}</p>
           <div className="space-y-2">
@@ -156,9 +159,10 @@ export const CaseFilesScreen: React.FC = () => {
         </div>
 
         <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
-          <div className="text-xs font-bold">
-            💡 <span style={{ color: 'var(--brand)' }}>{lang === 'fr' ? 'Leçon : ' : 'Lesson: '}</span>
-            {active.lesson[lang]}
+          <div className="text-xs font-bold inline-flex items-center gap-1.5">
+            <Lightbulb size={15} color="#FFB020" />
+            <span style={{ color: 'var(--brand)' }}>{lang === 'fr' ? 'Leçon :' : 'Lesson:'}</span>
+            <span>{active.lesson[lang]}</span>
           </div>
           <a
             href={active.sourceUrl}

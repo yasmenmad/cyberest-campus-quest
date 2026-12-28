@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lang } from '../../data/types';
 import { audio } from '../../engine/audio';
-import { CheckCircle2, Code2 } from 'lucide-react';
+import { CheckCircle2, Code2, Star } from 'lucide-react';
 
 interface Props {
   lang: Lang;
@@ -116,7 +116,7 @@ export const CodeFixerGame: React.FC<Props> = ({ lang, onComplete, onBack }) => 
           <Code2 size={14} color="#FF8A3D" />
           {c.title[lang]} · {idx + 1}/{CHALLENGES.length}
         </span>
-        <span className="pill-badge" style={{ background: '#FFEADB', color: '#9A3412' }}>★ {score}</span>
+        <span className="pill-badge" style={{ background: '#FFEADB', color: '#9A3412' }}><Star size={13} fill="#EA580C" color="#EA580C" /> {score}</span>
       </div>
 
       <div className="gloss-card p-6 space-y-4">

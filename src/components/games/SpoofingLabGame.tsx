@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lang } from '../../data/types';
 import { audio } from '../../engine/audio';
-import { CheckCircle2, Search } from 'lucide-react';
+import { CheckCircle2, Search, Star } from 'lucide-react';
 
 interface Props {
   lang: Lang;
@@ -111,7 +111,7 @@ export const SpoofingLabGame: React.FC<Props> = ({ lang, onComplete, onBack }) =
           <Search size={14} color="#A855F7" />
           {r.type} · {idx + 1}/{ROUNDS.length}
         </span>
-        <span className="pill-badge" style={{ background: '#F0E4FF', color: '#6B21A8' }}>★ {score}</span>
+        <span className="pill-badge" style={{ background: '#F0E4FF', color: '#6B21A8' }}><Star size={13} fill="#9333EA" color="#9333EA" /> {score}</span>
       </div>
 
       <div className="gloss-card p-6 space-y-4">

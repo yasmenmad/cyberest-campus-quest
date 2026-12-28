@@ -2,8 +2,9 @@ import React from 'react';
 import { BADGES, COSMETICS } from '../../data/cosmetics';
 import { useGameStore } from '../../store/useGameStore';
 import { CharacterAvatar } from '../ui/CharacterAvatar';
+import { BadgeEmblem } from '../ui/Visuals';
 import { audio } from '../../engine/audio';
-import { Award, Coins, Gift, Trophy } from 'lucide-react';
+import { Award, Coins, Gift, Sparkles, Star, Trophy, Zap } from 'lucide-react';
 
 export const HeroShopScreen: React.FC = () => {
   const {
@@ -80,11 +81,10 @@ export const HeroShopScreen: React.FC = () => {
               <Coins size={14} /> {coins} {lang === 'fr' ? 'pièces (cosmétiques uniquement)' : 'coins (cosmetics only)'}
             </span>
             <span className="pill-badge" style={{ background: '#F0E4FF', color: '#6D4AFF' }}>
-              ⚡ {xp} XP · Nv.{1 + Math.floor(xp / 100)}
+              <Zap size={14} /> {xp} XP · Nv.{1 + Math.floor(xp / 100)}
             </span>
           </div>
 
-          {/* Daily Quest */}
           <div className="p-4 rounded-2xl flex items-center justify-between flex-wrap gap-3" style={{ background: 'var(--bg-soft)' }}>
             <div>
               <div className="font-display font-bold text-sm flex items-center gap-1.5">
@@ -105,12 +105,8 @@ export const HeroShopScreen: React.FC = () => {
               }}
             >
               {dailyQuest.claimed
-                ? lang === 'fr'
-                  ? 'Réclamée ✓'
-                  : 'Claimed ✓'
-                : lang === 'fr'
-                ? 'Réclamer (+80)'
-                : 'Claim (+80)'}
+                ? lang === 'fr' ? 'Réclamée' : 'Claimed'
+                : lang === 'fr' ? 'Réclamer (+80)' : 'Claim (+80)'}
             </button>
           </div>
         </div>
@@ -118,8 +114,9 @@ export const HeroShopScreen: React.FC = () => {
 
       {/* Cosmetics Shop */}
       <div className="gloss-card p-6 space-y-4">
-        <h3 className="text-xl font-display font-bold">
-          {lang === 'fr' ? '✨ Boutique cosmétique (aucun avantage pay-to-win)' : '✨ Cosmetics Shop (zero pay-to-win)'}
+        <h3 className="text-xl font-display font-bold inline-flex items-center gap-2">
+          <Sparkles size={20} color="#6D4AFF" />
+          {lang === 'fr' ? 'Boutique cosmétique (aucun avantage pay-to-win)' : 'Cosmetics Shop (zero pay-to-win)'}
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {COSMETICS.map((item) => {
@@ -149,7 +146,9 @@ export const HeroShopScreen: React.FC = () => {
                   className={`game-btn py-1.5 px-3 text-xs ${active ? 'success' : owned ? 'secondary' : ''}`}
                   onClick={() => handleCosmetic(item.category as 'outfit' | 'shield' | 'cape', item.id, item.price)}
                 >
-                  {active ? (lang === 'fr' ? 'Équipé' : 'On') : owned ? (lang === 'fr' ? 'Mettre' : 'Equip') : `🪙 ${item.price}`}
+                  {active ? (lang === 'fr' ? 'Équipé' : 'On') : owned ? (lang === 'fr' ? 'Mettre' : 'Equip') : (
+                    <span className="inline-flex items-center gap-1"><Coins size={12} /> {item.price}</span>
+                  )}
                 </button>
               </div>
             );
@@ -157,7 +156,7 @@ export const HeroShopScreen: React.FC = () => {
         </div>
       </div>
 
-      {/* Badges & Leaderboard */}
+      {/* Custom Metallic Vector Badges & Leaderboard */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="gloss-card p-6 space-y-3">
           <h3 className="text-xl font-display font-bold flex items-center gap-2">
@@ -172,12 +171,11 @@ export const HeroShopScreen: React.FC = () => {
                   key={b.id}
                   className="p-3 rounded-2xl flex items-center gap-2.5"
                   style={{
-                    background: got ? `${b.color}1F` : 'var(--bg-soft)',
-                    opacity: got ? 1 : 0.48,
+                    background: got ? `${b.color}1C` : 'var(--bg-soft)',
                     border: `1.5px solid ${got ? b.color : 'transparent'}`,
                   }}
                 >
-                  <span className="text-2xl">{b.emoji}</span>
+                  <BadgeEmblem id={b.id} color={b.color} unlocked={got} size={44} />
                   <div>
                     <div className="font-bold text-xs">{b.name[lang]}</div>
                     <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{b.desc[lang]}</div>
@@ -215,8 +213,10 @@ export const HeroShopScreen: React.FC = () => {
                 <span>
                   #{i + 1} · {e.name}
                 </span>
-                <span className="font-mono">
-                  {e.xp} XP · ★{e.stars} · {e.accuracy}%
+                <span className="font-mono inline-flex items-center gap-2">
+                  <span>{e.xp} XP</span>
+                  <span className="inline-flex items-center gap-0.5"><Star size={11} fill="#FACC15" color="#B45309" />{e.stars}</span>
+                  <span>{e.accuracy}%</span>
                 </span>
               </div>
             ))}

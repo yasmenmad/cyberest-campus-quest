@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Lang } from '../../data/types';
 import { audio } from '../../engine/audio';
-import { CheckCircle2, KeyRound, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, KeyRound, ShieldCheck, Trophy } from 'lucide-react';
 
 interface Props {
   lang: Lang;
@@ -138,13 +138,11 @@ export const PasswordPolicyGame: React.FC<Props> = ({ lang, onComplete, onBack }
               border: `2px solid ${info.inDict ? '#FF4D6A' : '#16C784'}`,
             }}
           >
-            {info.inDict
-              ? lang === 'fr'
-                ? '⚠️ [MATCH] Trouvé instantanément dans la liste fictive de mots courants !'
-                : '⚠️ [MATCH] Found instantly inside the fictional common-password wordlist!'
-              : lang === 'fr'
-              ? '✅ [NO MATCH] Absent du dictionnaire local. Ajoute longueur + variété + MFA !'
-              : '✅ [NO MATCH] Not in the local wordlist. Combine length + variety + MFA!'}
+            {info.inDict ? (
+              <span className="inline-flex items-center gap-2"><AlertTriangle size={16} color="#FF4D6A" />{lang === 'fr' ? '[MATCH] Trouvé instantanément dans la liste fictive de mots courants !' : '[MATCH] Found instantly inside the fictional common-password wordlist!'}</span>
+            ) : (
+              <span className="inline-flex items-center gap-2"><CheckCircle2 size={16} color="#16C784" />{lang === 'fr' ? '[NO MATCH] Absent du dictionnaire local. Ajoute longueur + variété + MFA !' : '[NO MATCH] Not in the local wordlist. Combine length + variety + MFA!'}</span>
+            )}
           </div>
         )}
       </div>
@@ -231,13 +229,11 @@ export const PasswordPolicyGame: React.FC<Props> = ({ lang, onComplete, onBack }
               border: '2px solid currentColor',
             }}
           >
-            {policy.minLen >= 12 && policy.mfa && policy.rateLimit && policy.hash === 'argon2id'
-              ? lang === 'fr'
-                ? '🏆 Politique parfaite ! Longueur ≥ 12, MFA active, limitation des tentatives et Argon2id + sel unique.'
-                : '🏆 Perfect policy! Length ≥ 12, MFA enabled, rate limiting, and Argon2id + unique salt.'
-              : lang === 'fr'
-              ? 'Indice : vise longueur ≥ 12, active MFA, active la limitation des tentatives et choisis Argon2id (pas MD5 !).'
-              : 'Hint: aim for length ≥ 12, enable MFA, turn on rate limiting, and pick Argon2id (not MD5!).'}
+            {policy.minLen >= 12 && policy.mfa && policy.rateLimit && policy.hash === 'argon2id' ? (
+              <span className="inline-flex items-center gap-2"><Trophy size={18} color="#16C784" />{lang === 'fr' ? 'Politique parfaite ! Longueur ≥ 12, MFA active, limitation des tentatives et Argon2id + sel unique.' : 'Perfect policy! Length ≥ 12, MFA enabled, rate limiting, and Argon2id + unique salt.'}</span>
+            ) : (
+              <span>{lang === 'fr' ? 'Indice : vise longueur ≥ 12, active MFA, active la limitation des tentatives et choisis Argon2id (pas MD5 !).' : 'Hint: aim for length ≥ 12, enable MFA, turn on rate limiting, and pick Argon2id (not MD5!).'}</span>
+            )}
           </div>
         )}
       </div>
