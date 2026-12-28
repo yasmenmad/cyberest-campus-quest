@@ -99,10 +99,20 @@ export function App() {
     return () => clearInterval(t);
   }, []);
 
-  // Register offline service worker (safe in production/localhost)
+  // Register offline service worker (network-first v3) and purge any stale v2 caches
   useEffect(() => {
+    if ('caches' in window) {
+      caches.keys().then((keys) =>
+        keys.forEach((k) => {
+          if (k !== 'cyberest-v3-cache') caches.delete(k).catch(() => {});
+        })
+      ).catch(() => {});
+    }
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker
+        .register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {});
     }
   }, []);
 
