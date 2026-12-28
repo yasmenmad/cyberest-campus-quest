@@ -1,0 +1,16 @@
+{
+  "name": "CyberEST : La Quête du Campus",
+  "short_name": "CyberEST",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3EEFF",
+  "theme_color": "#6D4AFF",
+  "description": "Jeu éducatif bilingue FR/EN de cybersécurité basé sur le module de l'EST Kénitra (Université Ibn Tofaïl).",
+  "icons": [
+    {
+      "src": "./assets/est-kenitra-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

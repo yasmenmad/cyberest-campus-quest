@@ -1,0 +1,1391 @@
+import { IslandData } from './types';
+
+export const ISLANDS: IslandData[] = [
+  // ===================== ISLAND 1 =====================
+  {
+    id: 0,
+    number: 1,
+    name: { fr: 'Entrée de l’EST', en: 'EST Entrance' },
+    place: { fr: 'Portail du Campus', en: 'Campus Gate' },
+    topics: { fr: 'Triade CID, risque & vocabulaire', en: 'CIA Triad, Risk & Vocabulary' },
+    color: '#FFB020',
+    accent: '#FFF3D1',
+    position: [-9.2, 0.2, 3.6],
+    villainId: 'villain-curieux',
+    villainName: 'Le Curieux',
+    villainTitle: { fr: 'Espion des couloirs', en: 'Hallway Snooper' },
+    mentorAnalogy: {
+      fr: 'Comme un coffre-fort à l’EST : personne ne doit regarder (Confidentialité), personne ne doit modifier (Intégrité), et toi tu dois pouvoir l’ouvrir quand tu en as besoin (Disponibilité).',
+      en: 'Think of a campus safe: nobody unauthorized peeks inside (Confidentiality), nobody tampers with it (Integrity), and you can open it whenever you need (Availability).',
+    },
+    villainTaunt: {
+      fr: 'Hé hé ! Un dossier laissé ouvert à l’entrée… laisse-moi jeter un œil !',
+      en: 'Heh heh! A folder left open at the gate… let me take a peek!',
+    },
+    villainDefeat: {
+      fr: 'Argh ! Même les principes de base sont verrouillés ? Je file !',
+      en: 'Argh! Even the basics are locked down? I’m outta here!',
+    },
+    dialogueChoices: [
+      {
+        label: { fr: 'Vérifier mon badge et verrouiller le poste', en: 'Check my badge and lock the PC' },
+        reply: { fr: 'Bravo ! Le premier bouclier, c’est le réflexe humain.', en: 'Nice! Human habit is always the first shield.' },
+        mood: 'happy',
+      },
+      {
+        label: { fr: 'Laisser ouvert, c’est juste 2 minutes', en: 'Leave it open, it’s just 2 minutes' },
+        reply: { fr: 'Attention ! En sécurité, « sécurisé à 99 % n’est pas sécurisé ».', en: 'Watch out! In security, “99% secure is not secure.”' },
+        mood: 'hurt',
+      },
+    ],
+    bitHint: {
+      fr: 'Retiens la formule du cours : Risque = Ressource + Menace + Vulnérabilité !',
+      en: 'Remember the course formula: Risk = Asset + Threat + Vulnerability!',
+    },
+    miniGames: [
+      {
+        type: 'cia',
+        title: { fr: 'Triade CID Express', en: 'CIA Triad Sorter' },
+        desc: { fr: 'Classe 6 incidents fictifs de l’EST dans C, I ou D !', en: 'Sort 6 fictional campus incidents into C, I, or A!' },
+      },
+    ],
+    chestReward: { coins: 70, badgeId: 'badge-cia' },
+    caseFileId: 'cnss-2025',
+    sourceSummary: 'cours_sécurité_27.pdf (p.4–8) · cours_sécurité1_27.pdf (p.3–4, 55)',
+    questions: [
+      {
+        id: 'i1-q1',
+        islandId: 0,
+        concept: { fr: 'Intégrité', en: 'Integrity' },
+        prompt: {
+          fr: 'Une note d’examen est modifiée sans autorisation dans la base de l’EST. Quel pilier CID est atteint ?',
+          en: 'An exam grade is altered without authorization in the EST database. Which CIA pillar is breached?',
+        },
+        options: [
+          { fr: 'La disponibilité', en: 'Availability' },
+          { fr: 'L’intégrité', en: 'Integrity' },
+          { fr: 'La confidentialité', en: 'Confidentiality' },
+          { fr: 'La scalabilité', en: 'Scalability' },
+        ],
+        correctIndex: 1,
+        explanation: {
+          fr: 'L’intégrité garantit que les données ne sont pas modifiées par une personne non autorisée ou de manière incorrecte.',
+          en: 'Integrity ensures data cannot be altered by unauthorized users or corrupted improperly.',
+        },
+        wrongHint: {
+          fr: 'Ici la donnée n’a pas seulement été lue ou coupée : elle a été CHANGÉE.',
+          en: 'The data wasn’t just read or cut off—it was CHANGED.',
+        },
+        sourceRef: 'cours_sécurité_27.pdf, p.5',
+        difficulty: 850,
+      },
+      {
+        id: 'i1-q2',
+        islandId: 0,
+        concept: { fr: 'Disponibilité', en: 'Availability' },
+        prompt: {
+          fr: 'La plateforme e-learning est inaccessible toute la matinée avant le partiel. Quelle propriété échoue ?',
+          en: 'The e-learning platform is offline all morning before the exam. Which property fails?',
+        },
+        options: [
+          { fr: 'La confidentialité', en: 'Confidentiality' },
+          { fr: 'La disponibilité', en: 'Availability' },
+          { fr: 'L’intégrité', en: 'Integrity' },
+          { fr: 'La non-répudiation', en: 'Non-repudiation' },
+        ],
+        correctIndex: 1,
+        explanation: {
+          fr: 'La disponibilité garantit que les informations et services sont accessibles aux utilisateurs autorisés quand ils en ont besoin.',
+          en: 'Availability guarantees systems and data remain accessible to authorized users when needed.',
+        },
+        wrongHint: { fr: 'Pense à l’accès au service pour les étudiants légitimes.', en: 'Think about whether legitimate students can reach the service.' },
+        sourceRef: 'cours_sécurité_27.pdf, p.5',
+        difficulty: 850,
+      },
+      {
+        id: 'i1-q3',
+        islandId: 0,
+        concept: { fr: 'Confidentialité', en: 'Confidentiality' },
+        prompt: {
+          fr: 'Un inconnu lit des dossiers étudiants sans y être autorisé. Quel pilier est violé ?',
+          en: 'An unauthorized stranger reads student records. Which pillar is violated?',
+        },
+        options: [
+          { fr: 'La confidentialité', en: 'Confidentiality' },
+          { fr: 'La disponibilité', en: 'Availability' },
+          { fr: 'L’intégrité', en: 'Integrity' },
+          { fr: 'La redondance', en: 'Redundancy' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'La confidentialité empêche toute personne non autorisée de lire ou révéler une information sensible.',
+          en: 'Confidentiality stops unauthorized individuals from viewing or disclosing sensitive information.',
+        },
+        wrongHint: { fr: 'Lire un secret sans permission touche quel pilier ?', en: 'Reading a secret without permission breaks which pillar?' },
+        sourceRef: 'cours_sécurité_27.pdf, p.4',
+        difficulty: 850,
+      },
+      {
+        id: 'i1-q4',
+        islandId: 0,
+        concept: { fr: 'Équation du risque', en: 'Risk Equation' },
+        prompt: {
+          fr: 'D’après le cours de Pr. Chihab, que réunit un risque informatique ?',
+          en: 'According to Pr. Chihab’s slides, what makes up a security risk?',
+        },
+        options: [
+          { fr: 'Une ressource + une menace + une vulnérabilité', en: 'An asset + a threat + a vulnerability' },
+          { fr: 'Un switch + un câble + un écran', en: 'A switch + a cable + a screen' },
+          { fr: 'Un antivirus + un mot de passe + du Wi-Fi', en: 'An antivirus + a password + Wi-Fi' },
+          { fr: 'Uniquement un pirate externe', en: 'Only an external hacker' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Risque = Ressource + Menace + Vulnérabilité. Sans faiblesse exploitable ou sans actif exposé, le risque diminue fortement.',
+          en: 'Risk = Asset + Threat + Vulnerability. Removing the weakness or protecting the asset lowers risk.',
+        },
+        wrongHint: { fr: 'Il faut 3 éléments : ce qu’on protège, qui attaque et la faille.', en: 'It takes 3 pieces: what we protect, who threatens, and the weakness.' },
+        sourceRef: 'cours_sécurité1_27.pdf, p.4',
+        difficulty: 1000,
+      },
+      {
+        id: 'i1-q5',
+        islandId: 0,
+        concept: { fr: 'Menace passive vs active', en: 'Passive vs Active Threat' },
+        prompt: {
+          fr: 'Écouter discrètement le trafic réseau sans rien modifier est une menace :',
+          en: 'Quietly eavesdropping on network traffic without modifying it is a:',
+        },
+        options: [
+          { fr: 'Passive (vise la confidentialité)', en: 'Passive threat (targets confidentiality)' },
+          { fr: 'Active (vise la disponibilité)', en: 'Active threat (targets availability)' },
+          { fr: 'Physique uniquement', en: 'Physical-only threat' },
+          { fr: 'Inoffensive', en: 'Harmless event' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Une menace passive consiste à écouter ou copier illicitement : elle vise la confidentialité. Une menace active altère les données ou le service.',
+          en: 'A passive threat listens or copies covertly (confidentiality). An active threat alters data or disrupts service.',
+        },
+        wrongHint: { fr: 'L’attaquant ne touche à rien : il écoute seulement.', en: 'The attacker changes nothing—they only listen.' },
+        sourceRef: 'cours_sécurité_27.pdf, p.8',
+        difficulty: 1000,
+      },
+    ],
+  },
+
+  // ===================== ISLAND 2 (VERTICAL SLICE!) =====================
+  {
+    id: 1,
+    number: 2,
+    name: { fr: 'Scolarité', en: 'Student Office' },
+    place: { fr: 'Bureau des Comptes & E-mails', en: 'Accounts & Mail Desk' },
+    topics: { fr: 'Phishing, mots de passe & attaque par dictionnaire', en: 'Phishing, Passwords & Dictionary Attack' },
+    color: '#22C1F5',
+    accent: '#DCF7FF',
+    position: [-5.6, 0.7, 0.4],
+    villainId: 'villain-phishko',
+    villainName: 'Phishko',
+    villainTitle: { fr: 'Pêcheur d’identifiants', en: 'Credential Angler' },
+    mentorAnalogy: {
+      fr: 'Le phishing est un hameçon brillant : urgence + faux expéditeur pour te faire mordre vite. Et un mot de passe courant tombe face à une attaque par dictionnaire comme une serrure qu’on ouvre avec un trousseau de clés fréquentes.',
+      en: 'Phishing is a shiny fishing hook: urgency + fake sender to make you bite fast. And a common password falls to a dictionary attack like a lock tested against common keys.',
+    },
+    villainTaunt: {
+      fr: '« URGENT ! Ta bourse expire dans 1 heure ! » Allez, clique sur mon joli lien…',
+      en: '“URGENT! Your scholarship expires in 1 hour!” Come on, click my shiny link…',
+    },
+    villainDefeat: {
+      fr: 'Blub blub… tu as vérifié l’adresse ET activé la MFA ! Mon hameçon est cassé !',
+      en: 'Blub blub… you checked the URL AND turned on MFA! My hook is broken!',
+    },
+    dialogueChoices: [
+      {
+        label: { fr: 'Ne jamais cliquer : ouvrir le site officiel moi-même', en: 'Never click: open the official site myself' },
+        reply: { fr: 'Réflexe d’or ! Vérifier à la source bat 100 % des faux logos.', en: 'Golden habit! Checking at the source beats 100% of fake logos.' },
+        mood: 'happy',
+      },
+      {
+        label: { fr: 'Mais il y a le cadenas HTTPS !', en: 'But it has the HTTPS padlock!' },
+        reply: { fr: 'Piège classique ! Même un faux site peut copier le logo et activer HTTPS.', en: 'Classic trap! Even a fake site can copy a logo and enable HTTPS.' },
+        mood: 'hurt',
+      },
+    ],
+    bitHint: {
+      fr: 'Inspecte les 2 mini-jeux ci-dessous : l’Inspecteur Phishing et le Simulateur de Dictionnaire !',
+      en: 'Try both mini-games below: the Phishing Inspector and the Dictionary Attack Simulator!',
+    },
+    miniGames: [
+      {
+        type: 'phishing',
+        title: { fr: 'Inspecteur d’e-mails', en: 'Email Phishing Inspector' },
+        desc: { fr: 'Analyse 4 messages (fictifs) de l’EST, repère les pièges et tranche !', en: 'Inspect 4 fictional campus emails, spot red flags, and decide!' },
+      },
+      {
+        type: 'password',
+        title: { fr: 'Labo Mots de Passe', en: 'Password Policy Lab' },
+        desc: { fr: 'Teste une attaque par dictionnaire locale et construis une politique robuste.', en: 'Run a local dictionary attack test and build a strong policy.' },
+      },
+    ],
+    chestReward: { coins: 100, badgeId: 'badge-phish' },
+    caseFileId: 'twitter-2020',
+    sourceSummary: 'Le phishing issam et Riad.pptx (s.3–14) · DICTIONARY-ATTACK.pptx (s.3–10) · cours_sécurité1_27.pdf (p.8–14)',
+    questions: [
+      {
+        id: 'i2-q1',
+        islandId: 1,
+        concept: { fr: 'Réflexe anti-phishing', en: 'Anti-phishing Reflex' },
+        prompt: {
+          fr: 'Un e-mail « Scolarité EST » indique : « Compte bloqué dans 1 h, cliquez vite ici ! ». Quel est le meilleur réflexe ?',
+          en: 'An email claiming to be “EST Student Office” says: “Account locked in 1h, click here now!” Best action?',
+        },
+        options: [
+          { fr: 'Cliquer vite pour éviter le blocage', en: 'Click quickly to prevent lockout' },
+          { fr: 'Répondre avec son mot de passe actuel', en: 'Reply with your current password' },
+          { fr: 'Ne pas cliquer et vérifier directement sur le portail officiel', en: 'Do not click and verify directly on the official portal' },
+          { fr: 'Transférer à toute la promo', en: 'Forward to the whole class' },
+        ],
+        correctIndex: 2,
+        explanation: {
+          fr: 'L’urgence est un levier classique du phishing. On ouvre toujours le site officiel soi-même sans passer par le lien reçu.',
+          en: 'Artificial urgency is a classic phishing trigger. Always navigate to the official portal yourself.',
+        },
+        wrongHint: { fr: 'Ne fais jamais confiance au lien d’un message qui te presse.', en: 'Never trust links inside messages trying to rush you.' },
+        sourceRef: 'Le phishing issam et Riad.pptx, s.6 & s.13',
+        difficulty: 850,
+      },
+      {
+        id: 'i2-q2',
+        islandId: 1,
+        concept: { fr: 'Types de phishing', en: 'Phishing Variants' },
+        prompt: {
+          fr: 'Comment appelle-t-on une attaque de phishing réalisée par téléphone (faux support IT ou banquier) ?',
+          en: 'What is phishing conducted over the phone (fake IT support or banker) called?',
+        },
+        options: [
+          { fr: 'Smishing', en: 'Smishing' },
+          { fr: 'Vishing', en: 'Vishing' },
+          { fr: 'Pharming', en: 'Pharming' },
+          { fr: 'Keylogging', en: 'Keylogging' },
+        ],
+        correctIndex: 1,
+        explanation: {
+          fr: 'Vishing = Voice Phishing (téléphone), comme lors de l’incident Twitter de 2020. Le smishing passe par SMS.',
+          en: 'Vishing = Voice Phishing (phone), as used in the 2020 Twitter hack. Smishing happens via SMS.',
+        },
+        wrongHint: { fr: 'Le V signifie « Voice » (voix).', en: 'The V stands for “Voice.”' },
+        sourceRef: 'Le phishing issam et Riad.pptx, s.5',
+        difficulty: 1000,
+      },
+      {
+        id: 'i2-q3',
+        islandId: 1,
+        concept: { fr: 'Logo & HTTPS', en: 'Logo & HTTPS Myth' },
+        prompt: {
+          fr: 'Un site affiche le vrai logo et un cadenas HTTPS. Est-ce une preuve qu’il est légitime ?',
+          en: 'A site displays the real logo and an HTTPS padlock. Does that prove it is legitimate?',
+        },
+        options: [
+          { fr: 'Oui, HTTPS garantit toujours l’honnêteté du site', en: 'Yes, HTTPS always guarantees a trustworthy site' },
+          { fr: 'Non : logo et HTTPS peuvent être copiés/activés sur un faux site', en: 'No: both logos and HTTPS can appear on phishing sites' },
+          { fr: 'Oui, si le logo est en HD', en: 'Yes, if the logo is high-res' },
+          { fr: 'Oui, uniquement sur Chrome', en: 'Yes, on Chrome only' },
+        ],
+        correctIndex: 1,
+        explanation: {
+          fr: 'HTTPS chiffre le transport entre toi et le serveur — y compris vers un serveur malveillant ! Vérifie toujours le nom de domaine exact.',
+          en: 'HTTPS only encrypts traffic to whichever server you hit—including a phishing server! Always check the exact domain name.',
+        },
+        wrongHint: { fr: 'Un cadenas prouve le chiffrement, pas l’identité morale du site.', en: 'A padlock proves encryption, not that the owner is genuine.' },
+        sourceRef: 'Le phishing issam et Riad.pptx, s.6 & s.12',
+        difficulty: 1000,
+      },
+      {
+        id: 'i2-q4',
+        islandId: 1,
+        concept: { fr: 'Attaque par dictionnaire', en: 'Dictionary Attack' },
+        prompt: {
+          fr: 'En quoi l’attaque par dictionnaire diffère-t-elle de la force brute ?',
+          en: 'How does a dictionary attack differ from brute force?',
+        },
+        options: [
+          { fr: 'Elle teste une liste de mots probables au lieu de toutes les combinaisons', en: 'It tests a list of likely passwords instead of every combination' },
+          { fr: 'Elle teste uniquement les claviers USB', en: 'It only tests USB keyboards' },
+          { fr: 'Elle réussit même sur un mot de passe aléatoire de 20 caractères', en: 'It always cracks random 20-character passwords' },
+          { fr: 'Elle n’a besoin d’aucune liste', en: 'It uses no wordlist' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'L’attaque par dictionnaire cible la prévisibilité (mots courants, variantes comme soleil123), beaucoup plus vite qu’une exploration exhaustive.',
+          en: 'Dictionary attacks exploit predictability (common words & patterns like soleil123), running far faster than exhaustive brute force.',
+        },
+        wrongHint: { fr: 'Pense à la signification du mot « dictionnaire ».', en: 'Think about what a “dictionary” contains.' },
+        sourceRef: 'DICTIONARY-ATTACK.pptx, s.3 & s.6',
+        difficulty: 850,
+      },
+      {
+        id: 'i2-q5',
+        islandId: 1,
+        concept: { fr: 'Stockage sécurisé des mots de passe', en: 'Secure Password Hashing' },
+        prompt: {
+          fr: 'Quelle pratique moderne côté serveur protège le mieux les mots de passe stockés ?',
+          en: 'Which modern server-side practice best protects stored passwords?',
+        },
+        options: [
+          { fr: 'Enregistrement en clair dans un fichier .txt', en: 'Plaintext in a .txt file' },
+          { fr: 'Simple hash MD5 sans sel', en: 'Plain unsalted MD5 hash' },
+          { fr: 'Argon2id ou bcrypt avec un sel unique par mot de passe', en: 'Argon2id or bcrypt with a unique salt per password' },
+          { fr: 'Double encodage Base64', en: 'Double Base64 encoding' },
+        ],
+        correctIndex: 2,
+        explanation: {
+          fr: 'Argon2id et bcrypt sont volontairement lents et résistent aux GPU/tables arc-en-ciel avec un sel unique. MD5 (vu en démo dans cours_sécurité1 p.14) est obsolète pour les mots de passe.',
+          en: 'Argon2id and bcrypt are intentionally slow and resist GPU/rainbow-table cracking with a unique salt. MD5 is obsolete for password storage.',
+        },
+        wrongHint: { fr: 'Attention : MD5 est trop rapide et cassé ! Choisis un algorithme dédié moderne.', en: 'Watch out: MD5 is far too fast and obsolete! Pick a modern password-hashing function.' },
+        sourceRef: 'DICTIONARY-ATTACK.pptx, s.9 (cf. CONTENT_REVIEW.md #1)',
+        difficulty: 1200,
+      },
+    ],
+  },
+
+  // ===================== ISLAND 3 =====================
+  {
+    id: 2,
+    number: 3,
+    name: { fr: 'Salle réseau', en: 'Network Room' },
+    place: { fr: 'Baies de Brassage & Switch', en: 'Patch Panels & Switch' },
+    topics: { fr: 'ARP, DNS et IP Spoofing', en: 'ARP, DNS & IP Spoofing' },
+    color: '#A855F7',
+    accent: '#F0E4FF',
+    position: [-2.0, 1.35, -2.5],
+    villainId: 'villain-masque',
+    villainName: 'Le Masque',
+    villainTitle: { fr: 'Maître des fausses identités', en: 'Master of Forged Identities' },
+    mentorAnalogy: {
+      fr: 'Spoofing = usurper une identité : un faux facteur dans le quartier (ARP), un faux annuaire téléphonique (DNS), ou une fausse adresse d’expéditeur sur une enveloppe (IP).',
+      en: 'Spoofing means forging identity: a fake mail carrier on your LAN (ARP), a fake phonebook (DNS), or a fake return address on an envelope (IP).',
+    },
+    villainTaunt: {
+      fr: 'Je suis la passerelle… non, le serveur DNS… non, ton voisin ! Peux-tu voir mon vrai visage ?',
+      en: 'I’m the gateway… no, the DNS server… no, your neighbor! Can you spot my real face?',
+    },
+    villainDefeat: {
+      fr: 'Mon masque tombe ! DAI, BCP 38 et TLS m’ont démasqué !',
+      en: 'My mask shattered! DAI, BCP 38, and TLS exposed me!',
+    },
+    dialogueChoices: [
+      {
+        label: { fr: 'Vérifier les associations IP ↔ MAC dans la table', en: 'Check IP ↔ MAC mappings in the table' },
+        reply: { fr: 'Bien vu ! Une IP liée à une nouvelle MAC inconnue est un signal d’alarme ARP.', en: 'Sharp eye! An IP mapped to a suspicious new MAC screams ARP spoofing.' },
+        mood: 'happy',
+      },
+      {
+        label: { fr: 'Accepter toute réponse ARP sans contrôle', en: 'Trust every ARP reply blindly' },
+        reply: { fr: 'C’est justement la faiblesse de conception du protocole ARP !', en: 'That’s literally ARP’s classic design flaw!' },
+        mood: 'hurt',
+      },
+    ],
+    bitHint: {
+      fr: 'N’oublie pas : ARP ne traverse JAMAIS un routeur (réseau local uniquement).',
+      en: 'Remember: ARP NEVER crosses a router (local network only).',
+    },
+    miniGames: [
+      {
+        type: 'spoofing',
+        title: { fr: 'Détecteur de Spoofing', en: 'Spoofing Impostor Hunter' },
+        desc: { fr: 'Inspecte une table ARP, un résolveur DNS et un paquet IP pour démasquer Le Masque.', en: 'Inspect an ARP table, DNS resolver, and IP packet to unmask Le Masque.' },
+      },
+    ],
+    chestReward: { coins: 90, badgeId: 'badge-spoof' },
+    caseFileId: 'mew-2018',
+    sourceSummary: 'ARP_Spoofing_ESTK_anime.pptx (s.3–17) · Presentation_DNS_Spoofing_corrigee.pptx (s.12–18) · IP Spoofing.pdf (p.3–10)',
+    questions: [
+      {
+        id: 'i3-q1',
+        islandId: 2,
+        concept: { fr: 'ARP Spoofing', en: 'ARP Spoofing' },
+        prompt: {
+          fr: 'Dans une attaque ARP Spoofing, que fait concrètement l’attaquant sur le réseau local ?',
+          en: 'In an ARP spoofing attack, what does the attacker actually do on the LAN?',
+        },
+        options: [
+          { fr: 'Associe sa propre adresse MAC à l’IP d’une autre machine (ex. passerelle)', en: 'Maps their own MAC address to another host’s IP (e.g., gateway)' },
+          { fr: 'Chiffre les disques durs du switch', en: 'Encrypts the switch hard drive' },
+          { fr: 'Modifie le code CSS d’un site web', en: 'Edits a website’s CSS' },
+          { fr: 'Attaque uniquement à travers Internet mondial', en: 'Attacks remotely across the entire Internet' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'En envoyant de fausses réponses ARP non sollicitées, l’attaquant détourne le trafic local vers sa MAC (position Man-in-the-Middle).',
+          en: 'Unsolicited fake ARP replies reroute local traffic to the attacker’s MAC (Man-in-the-Middle).',
+        },
+        wrongHint: { fr: 'ARP relie une adresse IP à une adresse physique MAC.', en: 'ARP links an IP address to a physical MAC address.' },
+        sourceRef: 'ARP_Spoofing_ESTK_anime.pptx, s.4',
+        difficulty: 850,
+      },
+      {
+        id: 'i3-q2',
+        islandId: 2,
+        concept: { fr: 'Défense DAI', en: 'DAI Defense' },
+        prompt: {
+          fr: 'Quelle fonctionnalité d’un switch vérifie chaque réponse ARP grâce à la table DHCP Snooping ?',
+          en: 'Which switch feature validates every ARP packet using the DHCP Snooping table?',
+        },
+        options: [
+          { fr: 'Dynamic ARP Inspection (DAI)', en: 'Dynamic ARP Inspection (DAI)' },
+          { fr: 'HTML Encoding', en: 'HTML Encoding' },
+          { fr: 'Captive Portal', en: 'Captive Portal' },
+          { fr: 'Defragmenter', en: 'Disk Defragmenter' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'DAI rejette les paquets ARP invalides dont l’association IP-MAC ne correspond pas aux baux légitimes connus.',
+          en: 'DAI drops invalid ARP replies whose IP-MAC pair doesn’t match trusted bindings.',
+        },
+        wrongHint: { fr: 'L’acronyme contient « ARP Inspection ».', en: 'The acronym literally contains “ARP Inspection.”' },
+        sourceRef: 'ARP_Spoofing_ESTK_anime.pptx, s.16',
+        difficulty: 1000,
+      },
+      {
+        id: 'i3-q3',
+        islandId: 2,
+        concept: { fr: 'DNS Spoofing', en: 'DNS Spoofing' },
+        prompt: {
+          fr: 'Quel est l’effet principal d’un empoisonnement DNS (DNS Spoofing / Cache Poisoning) ?',
+          en: 'What is the primary effect of DNS spoofing / cache poisoning?',
+        },
+        options: [
+          { fr: 'Résoudre un nom de domaine légitime vers une fausse adresse IP', en: 'Resolve a legitimate domain name to a fake IP address' },
+          { fr: 'Couper le ventilateur du routeur', en: 'Shut down the router fan' },
+          { fr: 'Accélérer les téléchargements FTP', en: 'Speed up FTP downloads' },
+          { fr: 'Créer un compte administrateur Windows', en: 'Create a Windows admin account' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Comme un faux annuaire, le DNS empoisonné renvoie l’IP du serveur malveillant (ex. redirection vers une page de phishing).',
+          en: 'Like a tampered phonebook, poisoned DNS hands out the attacker’s IP (often for phishing clones).',
+        },
+        wrongHint: { fr: 'Le DNS traduit les noms de domaine en adresses IP.', en: 'DNS translates domain names into IP addresses.' },
+        sourceRef: 'cours_sécurité1_27.pdf, p.38 · Presentation_DNS_Spoofing_corrigee.pptx, s.18',
+        difficulty: 850,
+      },
+      {
+        id: 'i3-q4',
+        islandId: 2,
+        concept: { fr: 'Blind IP Spoofing', en: 'Blind IP Spoofing' },
+        prompt: {
+          fr: 'Pourquoi l’IP Spoofing est-il souvent appelé « blind spoofing » (à l’aveugle) ?',
+          en: 'Why is IP spoofing often called “blind spoofing”?',
+        },
+        options: [
+          { fr: 'La victime renvoie sa réponse à la fausse IP source, pas à l’attaquant', en: 'The victim sends replies to the forged source IP, not the attacker' },
+          { fr: 'L’attaquant éteint son écran', en: 'The attacker turns off their monitor' },
+          { fr: 'Il ne fonctionne que la nuit', en: 'It only works at night' },
+          { fr: 'IP chiffre automatiquement l’expéditeur', en: 'IP automatically encrypts the sender' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'L’adresse source étant falsifiée, les réponses repartent ailleurs : c’est donc idéal pour inonder (DoS/amplification) mais dur pour dialoguer.',
+          en: 'Because the return address is forged, replies fly elsewhere—ideal for flooding/amplification, hard for full sessions.',
+        },
+        wrongHint: { fr: 'Si tu écris l’adresse du voisin sur une lettre, où va la réponse ?', en: 'If you write your neighbor’s return address on a letter, where does the reply go?' },
+        sourceRef: 'L_usurpation d_adresse IP.pdf, p.8',
+        difficulty: 1200,
+      },
+      {
+        id: 'i3-q5',
+        islandId: 2,
+        concept: { fr: 'Filtrage BCP 38', en: 'BCP 38 Filtering' },
+        prompt: {
+          fr: 'À quoi sert la bonne pratique BCP 38 contre l’IP Spoofing ?',
+          en: 'What does best practice BCP 38 do against IP spoofing?',
+        },
+        options: [
+          { fr: 'Les routeurs rejettent les paquets dont l’IP source est impossible / non routable', en: 'Routers drop packets with impossible or forged source IPs' },
+          { fr: 'Elle change l’adresse MAC toutes les secondes', en: 'It rotates MAC addresses every second' },
+          { fr: 'Elle bloque tous les navigateurs', en: 'It blocks all web browsers' },
+          { fr: 'Elle remplace TCP par Telnet', en: 'It replaces TCP with Telnet' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'BCP 38 (filtrage d’entrée / egress filtering) empêche les paquets portant une fausse adresse IP source de quitter ou d’entrer dans un réseau.',
+          en: 'BCP 38 ingress/egress filtering stops packets carrying forged source IPs from leaving or entering networks.',
+        },
+        wrongHint: { fr: 'Comment arrêter une lettre avec un expéditeur manifestement impossible ?', en: 'How do you stop a letter with an obviously impossible return address?' },
+        sourceRef: 'L_usurpation d_adresse IP.pdf, p.10',
+        difficulty: 1000,
+      },
+    ],
+  },
+
+  // ===================== ISLAND 4 =====================
+  {
+    id: 3,
+    number: 4,
+    name: { fr: 'Salle serveurs', en: 'Server Room' },
+    place: { fr: 'Cluster Apache & Data Center', en: 'Apache Cluster & Data Center' },
+    topics: { fr: 'DoS, DDoS, botnet, SYN cookies & Slowloris', en: 'DoS, DDoS, Botnet, SYN Cookies & Slowloris' },
+    color: '#FF4D6A',
+    accent: '#FFE3E8',
+    position: [2.2, 0.9, -2.0],
+    villainId: 'villain-horde',
+    villainName: 'La Horde',
+    villainTitle: { fr: 'Roi du trafic botnet', en: 'Botnet Swarm King' },
+    mentorAnalogy: {
+      fr: 'Un DDoS, c’est une foule qui bloque la porte du magasin pour empêcher les vrais clients d’entrer. Bloquer une seule IP ne suffit plus : il faut agir sur le comportement (connlimit, reqtimeout, SYN cookies).',
+      en: 'A DDoS is a mob blocking a shop door so real customers can’t get in. Blocking one IP fails—you must filter by behavior (connlimit, reqtimeout, SYN cookies).',
+    },
+    villainTaunt: {
+      fr: 'Mes 3… non, 10 000 zombies arrivent sur tes 50 workers Apache ! Prépare le timeout !',
+      en: 'My 3… no, 10,000 zombies are storming your 50 Apache workers! Say hello to timeout!',
+    },
+    villainDefeat: {
+      fr: 'Nooon ! Tes filtres `reqtimeout` et `connlimit` ont sauvé le serveur !',
+      en: 'Nooo! Your `reqtimeout` and `connlimit` filters kept the server UP!',
+    },
+    dialogueChoices: [
+      {
+        label: { fr: 'Activer connlimit + reqtimeout (10 s)', en: 'Enable connlimit + reqtimeout (10s)' },
+        reply: { fr: 'Parfait ! Comme dans le TP DoS/DDoS, on coupe les connexions lentes qui bloquent les workers.', en: 'Perfect! Just like the DoS/DDoS lab, cut slow headers that starve Apache workers.' },
+        mood: 'happy',
+      },
+      {
+        label: { fr: 'Juste bloquer une seule IP à la main', en: 'Just manually block one single IP' },
+        reply: { fr: 'Contre un DDoS distribué, plusieurs IP frappent en même temps : ça ne suffit pas !', en: 'Against a distributed DDoS, many IPs hit at once—manual single-IP blocking fails!' },
+        mood: 'hurt',
+      },
+    ],
+    bitHint: {
+      fr: 'Clique sur les paquets ROUGES avant qu’ils ne saturent les 50 workers Apache dans le mini-jeu !',
+      en: 'Tap RED attack packets before they saturate the 50 Apache workers in the arcade game!',
+    },
+    miniGames: [
+      {
+        type: 'ddos',
+        title: { fr: 'Défense Anti-DDoS Live', en: 'Live DDoS Defense Arcade' },
+        desc: { fr: 'Filtre les vagues DoS/DDoS, active SYN cookies / connlimit / reqtimeout et garde Apache UP !', en: 'Filter DoS/DDoS waves, trigger SYN cookies / connlimit / reqtimeout, and keep Apache UP!' },
+      },
+    ],
+    chestReward: { coins: 110, badgeId: 'badge-ddos' },
+    caseFileId: 'mirai-2016',
+    sourceSummary: 'DoS_DDoS_UIT.pptx (s.4–21) · cours_sécurité_27.pdf (p.15–16) · cours_sécurité1_27.pdf (p.43)',
+    questions: [
+      {
+        id: 'i4-q1',
+        islandId: 3,
+        concept: { fr: 'DoS vs DDoS', en: 'DoS vs DDoS' },
+        prompt: {
+          fr: 'Quelle est la différence fondamentale entre un DoS et un DDoS ?',
+          en: 'What is the core difference between DoS and DDoS?',
+        },
+        options: [
+          { fr: 'Le DDoS provient simultanément de nombreuses sources (botnet)', en: 'DDoS originates simultaneously from many sources (botnet)' },
+          { fr: 'Le DoS est légal', en: 'DoS is legal' },
+          { fr: 'Le DDoS vise la confidentialité uniquement', en: 'DDoS only targets confidentiality' },
+          { fr: 'Aucune différence', en: 'No difference at all' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'D = Distributed. Dans le TP UIT/ESTK, DoS = 1 machine Kali, DDoS = plusieurs sources simultanées (ou milliers d’objets connectés comme Mirai).',
+          en: 'D = Distributed. DoS comes from one source; DDoS uses multiple coordinated sources (often a botnet like Mirai).',
+        },
+        wrongHint: { fr: 'Que veut dire le premier « D » de DDoS ?', en: 'What does the first “D” in DDoS stand for?' },
+        sourceRef: 'DoS_DDoS_UIT.pptx, s.7 & s.21',
+        difficulty: 850,
+      },
+      {
+        id: 'i4-q2',
+        islandId: 3,
+        concept: { fr: 'Impact CID du DDoS', en: 'DDoS CIA Impact' },
+        prompt: {
+          fr: 'Quel pilier de la triade CID une attaque DDoS vise-t-elle en priorité ?',
+          en: 'Which CIA triad pillar does a DDoS attack primarily target?',
+        },
+        options: [
+          { fr: 'La disponibilité', en: 'Availability' },
+          { fr: 'L’intégrité', en: 'Integrity' },
+          { fr: 'La confidentialité', en: 'Confidentiality' },
+          { fr: 'L’authentification', en: 'Authentication' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Un DDoS sature la bande passante ou les workers pour rendre le service indisponible (DOWN / timeout).',
+          en: 'DDoS floods bandwidth or workers so the service becomes unavailable (DOWN / timeout).',
+        },
+        wrongHint: { fr: 'Le serveur ne fuit pas forcément de secrets : il tombe hors service.', en: 'The server isn’t leaking secrets—it’s going offline.' },
+        sourceRef: 'cours_sécurité_27.pdf, p.15',
+        difficulty: 850,
+      },
+      {
+        id: 'i4-q3',
+        islandId: 3,
+        concept: { fr: 'Slowloris & reqtimeout', en: 'Slowloris & reqtimeout' },
+        prompt: {
+          fr: 'Dans le TP Apache prefork (50 workers), quelle défense coupe les requêtes lentes de Slowloris ?',
+          en: 'In the Apache prefork lab (50 workers), which defense cuts off slow Slowloris requests?',
+        },
+        options: [
+          { fr: 'reqtimeout (délai maximal sur les en-têtes)', en: 'reqtimeout (max timeout on slow headers)' },
+          { fr: 'Renommer la page index.html', en: 'Rename index.html' },
+          { fr: 'Supprimer le pare-feu', en: 'Remove the firewall' },
+          { fr: 'Passer en HTTP simple', en: 'Switch back to plain HTTP' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'reqtimeout agit sur le comportement (ferme les en-têtes qui traînent > 10 s), libérant les workers même face à plusieurs IP.',
+          en: 'reqtimeout acts on behavior (closes headers stalling >10s), freeing workers even against multiple IPs.',
+        },
+        wrongHint: { fr: 'Slowloris garde des connexions ouvertes au compte-gouttes : il faut couper les trop lentes.', en: 'Slowloris trickles headers slowly—you need a timeout.' },
+        sourceRef: 'DoS_DDoS_UIT.pptx, s.18',
+        difficulty: 1000,
+      },
+      {
+        id: 'i4-q4',
+        islandId: 3,
+        concept: { fr: 'SYN Flood & SYN Cookies', en: 'SYN Flood & SYN Cookies' },
+        prompt: {
+          fr: 'Quelle protection protège efficacement la table TCP contre un SYN Flood (couche 4) ?',
+          en: 'Which protection shields the TCP stack against a Layer 4 SYN Flood?',
+        },
+        options: [
+          { fr: 'Les SYN cookies', en: 'SYN cookies' },
+          { fr: 'Changer de fond d’écran', en: 'Changing wallpaper' },
+          { fr: 'Utiliser md5()', en: 'Using md5()' },
+          { fr: 'Désactiver HTTPS', en: 'Disabling HTTPS' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Les SYN cookies évitent au serveur de réserver trop tôt des ressources mémoire pour des connexions semi-ouvertes (SYN-RECV).',
+          en: 'SYN cookies prevent the server from reserving resources prematurely for half-open (SYN-RECV) connections.',
+        },
+        wrongHint: { fr: 'Le nom de la défense commence par « SYN » !', en: 'The defense name literally starts with “SYN”!' },
+        sourceRef: 'L_usurpation d_adresse IP.pdf, p.10 · DoS_DDoS_UIT.pptx, s.17',
+        difficulty: 1000,
+      },
+      {
+        id: 'i4-q5',
+        islandId: 3,
+        concept: { fr: 'Serveur C2', en: 'C2 Server' },
+        prompt: {
+          fr: 'Dans l’architecture d’un botnet DDoS, quel est le rôle du serveur C2 ?',
+          en: 'In a DDoS botnet architecture, what is the role of the C2 server?',
+        },
+        options: [
+          { fr: 'Commande & Contrôle : il pilote l’ensemble des machines zombies infectées', en: 'Command & Control: it coordinates all infected zombie machines' },
+          { fr: 'Il sauvegarde les cours de l’EST', en: 'It backs up EST course files' },
+          { fr: 'Il vérifie les certificats SSL', en: 'It validates SSL certificates' },
+          { fr: 'Il gère uniquement le DHCP local', en: 'It only serves local DHCP' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'L’attaquant donne ses ordres via le serveur C2, qui déclenche simultanément tous les bots infectés vers la cible.',
+          en: 'The attacker relays orders through the C2 server, triggering all infected bots simultaneously.',
+        },
+        wrongHint: { fr: 'C2 signifie Command and Control.', en: 'C2 stands for Command and Control.' },
+        sourceRef: 'DoS_DDoS_UIT.pptx, s.8',
+        difficulty: 1200,
+      },
+    ],
+  },
+
+  // ===================== ISLAND 5 =====================
+  {
+    id: 4,
+    number: 5,
+    name: { fr: 'Labo réseau', en: 'Network Lab' },
+    place: { fr: 'Cisco 2960 & Pare-feu FortiGate', en: 'Cisco 2960 & FortiGate NGFW' },
+    topics: { fr: 'VLAN (802.1Q), FortiGate & moindre privilège', en: 'VLAN (802.1Q), FortiGate & Least Privilege' },
+    color: '#16C784',
+    accent: '#D8FAEC',
+    position: [6.0, 1.5, 0.3],
+    villainId: 'villain-intrus',
+    villainName: "L'Intrus",
+    villainTitle: { fr: 'Faufileur inter-départements', en: 'Lateral Movement Ninja' },
+    mentorAnalogy: {
+      fr: 'Un VLAN découpe un grand open-space en pièces fermées. Le pare-feu FortiGate est le gardien à la porte : par défaut il refuse tout ce qui n’est pas explicitement autorisé (implicit deny) !',
+      en: 'A VLAN splits an open floor into separate rooms. The FortiGate firewall is the door guard: by default it denies everything not explicitly allowed (implicit deny)!',
+    },
+    villainTaunt: {
+      fr: 'Pas de VLAN, règle ANY/ANY sur le pare-feu… merci pour le tapis rouge vers la compta !',
+      en: 'No VLAN, ANY/ANY firewall rule… thanks for the red carpet straight to Accounting!',
+    },
+    villainDefeat: {
+      fr: 'Aïe ! Enfermé dans un VLAN isolé et bloqué par l’implicit deny !',
+      en: 'Ouch! Trapped inside an isolated VLAN and dropped by implicit deny!',
+    },
+    dialogueChoices: [
+      {
+        label: { fr: 'Appliquer le moindre privilège (limiter ports & IP)', en: 'Apply least privilege (restrict ports & IPs)' },
+        reply: { fr: 'Exact ! Évite ALL/all en production et active la journalisation.', en: 'Correct! Avoid ALL/all in production and always enable logging.' },
+        mood: 'happy',
+      },
+      {
+        label: { fr: 'Autoriser ALL vers ALL pour que ça marche', en: 'Allow ALL to ALL just so it works' },
+        reply: { fr: 'En labo pour tester peut-être, mais en production c’est une porte grande ouverte !', en: 'Maybe briefly in an isolated lab, never in production!' },
+        mood: 'hurt',
+      },
+    ],
+    bitHint: {
+      fr: 'Attention au piège du cours : un VLAN segmente le broadcast, mais un VLAN n’est PAS un pare-feu !',
+      en: 'Watch the course trap: a VLAN segments broadcast traffic, but a VLAN is NOT a firewall!',
+    },
+    miniGames: [
+      {
+        type: 'network',
+        title: { fr: 'Builder VLAN & FortiGate', en: 'VLAN & FortiGate Builder' },
+        desc: { fr: 'Configure des ports Access/Trunk 802.1Q et une règle LAN→WAN sécurisée.', en: 'Tag Access/Trunk 802.1Q ports and craft a secure LAN→WAN rule.' },
+      },
+    ],
+    chestReward: { coins: 110, badgeId: 'badge-net' },
+    caseFileId: 'colonial-2021',
+    sourceSummary: 'VLAN_Presentation.pptx (s.2–10) · Presentation_FortiGate_v2Final.pptx (s.3–14)',
+    questions: [
+      {
+        id: 'i5-q1',
+        islandId: 4,
+        concept: { fr: 'Segmentation VLAN', en: 'VLAN Segmentation' },
+        prompt: {
+          fr: 'Quel est le rôle principal d’un VLAN sur un switch physique ?',
+          en: 'What is the main purpose of a VLAN on a physical switch?',
+        },
+        options: [
+          { fr: 'Diviser un réseau physique en plusieurs réseaux logiques / domaines de broadcast séparés', en: 'Split one physical network into isolated logical networks / broadcast domains' },
+          { fr: 'Augmenter la RAM des PC', en: 'Increase PC RAM' },
+          { fr: 'Remplacer totalement un antivirus', en: 'Completely replace antivirus' },
+          { fr: 'Chiffrer automatiquement les e-mails', en: 'Automatically encrypt emails' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: '1 VLAN = 1 domaine de broadcast logique, isolant par exemple l’Informatique (VLAN 10) de la Comptabilité (VLAN 20).',
+          en: '1 VLAN = 1 logical broadcast domain, separating e.g. IT (VLAN 10) from Accounting (VLAN 20).',
+        },
+        wrongHint: { fr: 'V = Virtual Local Area Network.', en: 'V = Virtual Local Area Network.' },
+        sourceRef: 'VLAN_Presentation.pptx, s.3–4',
+        difficulty: 850,
+      },
+      {
+        id: 'i5-q2',
+        islandId: 4,
+        concept: { fr: 'Access vs Trunk (802.1Q)', en: 'Access vs Trunk (802.1Q)' },
+        prompt: {
+          fr: 'Quel type de port transporte plusieurs VLAN sur un seul lien entre deux switches grâce au marquage IEEE 802.1Q ?',
+          en: 'Which port type carries multiple VLANs over a single link between switches using IEEE 802.1Q tagging?',
+        },
+        options: [
+          { fr: 'Port Trunk', en: 'Trunk port' },
+          { fr: 'Port Access', en: 'Access port' },
+          { fr: 'Port Console', en: 'Console port' },
+          { fr: 'Port USB', en: 'USB port' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Un port Access appartient à un seul VLAN (PC, imprimante). Un port Trunk transporte plusieurs VLAN tagués 802.1Q entre switches ou vers un routeur.',
+          en: 'Access = 1 VLAN (endpoints). Trunk = multiple 802.1Q-tagged VLANs between switches or routers.',
+        },
+        wrongHint: { fr: 'Le « tronc » relie plusieurs branches (VLAN).', en: 'Think of a “trunk” carrying multiple branches (VLANs).' },
+        sourceRef: 'VLAN_Presentation.pptx, s.5',
+        difficulty: 1000,
+      },
+      {
+        id: 'i5-q3',
+        islandId: 4,
+        concept: { fr: 'Implicit Deny (FortiGate)', en: 'Implicit Deny (FortiGate)' },
+        prompt: {
+          fr: 'Dans FortiGate, si un flux réseau ne correspond à AUCUNE règle autorisée, que se passe-t-il ?',
+          en: 'In FortiGate, if a traffic flow matches NO allowed policy rule, what happens?',
+        },
+        options: [
+          { fr: 'Il est automatiquement refusé (implicit deny)', en: 'It is automatically denied (implicit deny)' },
+          { fr: 'Il est accepté pendant 10 minutes', en: 'It is allowed for 10 minutes' },
+          { fr: 'Il est accepté la nuit', en: 'It is allowed at night' },
+          { fr: 'Le pare-feu redémarre', en: 'The firewall reboots' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Le refus implicite garantit que seul le trafic explicitement autorisé passe : c’est la base du moindre privilège.',
+          en: 'Implicit deny ensures only explicitly authorized traffic passes—the foundation of least privilege.',
+        },
+        wrongHint: { fr: 'Un bon gardien bloque tout inconnu qui n’est pas sur la liste.', en: 'A good guard blocks anyone not on the guest list.' },
+        sourceRef: 'Presentation_FortiGate_v2Final.pptx, s.7',
+        difficulty: 850,
+      },
+      {
+        id: 'i5-q4',
+        islandId: 4,
+        concept: { fr: 'NGFW', en: 'NGFW Capabilities' },
+        prompt: {
+          fr: 'Qu’apporte un pare-feu nouvelle génération (NGFW) comme FortiGate par rapport à un filtrage IP/port classique ?',
+          en: 'What does a Next-Gen Firewall (NGFW) like FortiGate add beyond classic IP/port filtering?',
+        },
+        options: [
+          { fr: 'Inspection applicative, IPS, antivirus, filtrage Web/DNS et visibilité utilisateurs', en: 'App inspection, IPS, antivirus, Web/DNS filtering, and user visibility' },
+          { fr: 'Il remplace le routeur Wi-Fi domestique uniquement', en: 'It only replaces home Wi-Fi' },
+          { fr: 'Il empêche les pannes de courant', en: 'It prevents power outages' },
+          { fr: 'Il supprime le besoin de mots de passe', en: 'It removes the need for passwords' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'NGFW = filtrage classique + inspection du trafic (applications/utilisateurs) + profils de sécurité (IPS, AV, Web/DNS, VPN IPsec).',
+          en: 'NGFW = classic filtering + deep inspection (apps/users) + security profiles (IPS, AV, Web/DNS, IPsec VPN).',
+        },
+        wrongHint: { fr: 'NGFW regarde aussi le CONTENU et l’APPLICATION, pas seulement le numéro de port.', en: 'An NGFW inspects CONTENT and APPLICATIONS, not just port numbers.' },
+        sourceRef: 'Presentation_FortiGate_v2Final.pptx, s.4–5',
+        difficulty: 1000,
+      },
+      {
+        id: 'i5-q5',
+        islandId: 4,
+        concept: { fr: 'Haute disponibilité (Complément)', en: 'High Availability (Bonus)' },
+        prompt: {
+          fr: '[Complément] Dans un cluster pare-feu HA actif-passif, quel est le rôle du second boîtier ?',
+          en: '[Bonus] In an active-passive firewall HA cluster, what does the standby unit do?',
+        },
+        options: [
+          { fr: 'Il prend automatiquement le relais en cas de panne de l’actif', en: 'It automatically takes over if the active unit fails' },
+          { fr: 'Il sert uniquement de switch USB', en: 'It acts only as a USB switch' },
+          { fr: 'Il est débranché en permanence', en: 'It stays permanently unplugged' },
+          { fr: 'Il héberge les comptes étudiants', en: 'It hosts student grades' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Complément hors slides (signalé dans CONTENT_REVIEW.md) : un cluster actif-passif assure la continuité de service si le boîtier principal tombe en panne.',
+          en: 'Supplemental context (flagged in CONTENT_REVIEW.md): active-passive HA ensures service continuity if the primary firewall fails.',
+        },
+        wrongHint: { fr: 'HA = High Availability (continuité de service).', en: 'HA = High Availability (continuity).' },
+        sourceRef: 'CyberEST v1 data.js (complément — voir CONTENT_REVIEW.md #3)',
+        difficulty: 1000,
+        isBonus: true,
+      },
+    ],
+  },
+
+  // ===================== ISLAND 6 =====================
+  {
+    id: 5,
+    number: 6,
+    name: { fr: 'Labo développement', en: 'Dev Lab' },
+    place: { fr: 'Atelier Web PHP / SQL / JS', en: 'Web Dev Lab PHP / SQL / JS' },
+    topics: { fr: 'Injection SQL, XSS & attributs de cookies', en: 'SQL Injection, XSS & Cookie Flags' },
+    color: '#FF8A3D',
+    accent: '#FFEADB',
+    position: [4.2, 2.05, 3.8],
+    villainId: 'villain-injecto',
+    villainName: 'Injecto & Script-Fantôme',
+    villainTitle: { fr: 'Duo des entrées non filtrées', en: 'Unsanitized Input Duo' },
+    mentorAnalogy: {
+      fr: 'Ne fais jamais confiance à ce qu’un utilisateur tape dans un formulaire : il pourrait glisser un ordre SQL pour le serveur ou un script JavaScript pour le navigateur des visiteurs !',
+      en: 'Never trust what users type into a form: they might smuggle an SQL command to the database or a JavaScript payload into other visitors’ browsers!',
+    },
+    villainTaunt: {
+      fr: 'Un petit `admin\'--` par ici, un `<svg onload=...>` par là… tes formulaires sont à moi !',
+      en: 'A tiny `admin\'--` here, a `<svg onload=...>` there… your forms belong to us!',
+    },
+    villainDefeat: {
+      fr: 'PDO préparé + `htmlspecialchars()` + `HttpOnly` ?! Nos ordres ne sont que du texte inoffensif !',
+      en: 'Prepared PDO + `htmlspecialchars()` + `HttpOnly`?! Our payloads became harmless plain text!',
+    },
+    dialogueChoices: [
+      {
+        label: { fr: 'Séparer le code et les données (PDO + échappement)', en: 'Separate code and data (PDO + escaping)' },
+        reply: { fr: 'Parfait ! C’est le principe n°1 du développement sécurisé (Security by Design).', en: 'Perfect! That’s rule #1 of Security by Design.' },
+        mood: 'happy',
+      },
+      {
+        label: { fr: 'Juste supprimer le mot "<script>"', en: 'Just strip the word "<script>"' },
+        reply: { fr: 'Piège du cours ! `<ScRiPt>`, `<scr<script>ipt>` ou `<svg onload=...>` contournent ça en 1 seconde.', en: 'Course trap! `<ScRiPt>`, `<scr<script>ipt>`, or `<svg onload=...>` bypass that instantly.' },
+        mood: 'hurt',
+      },
+    ],
+    bitHint: {
+      fr: 'Compare le code vulnérable et le correctif dans le Labo Correcteur de Code !',
+      en: 'Compare vulnerable snippets vs secure patches inside the Code Fixer mini-game!',
+    },
+    miniGames: [
+      {
+        type: 'codefix',
+        title: { fr: 'Correcteur de Code', en: 'Secure Code Fixer' },
+        desc: { fr: 'Patche 4 failles SQLi, XSS et cookies avant la mise en production !', en: 'Patch 4 SQLi, XSS, and cookie flaws before production deploy!' },
+      },
+    ],
+    chestReward: { coins: 120, badgeId: 'badge-dev' },
+    caseFileId: 'talktalk-2015',
+    sourceSummary: 'sql injection...pdf (p.3–12) · Attaques XSS.pdf (p.3–10) · cours_sécurité1_27.pdf (p.16–36, 48)',
+    questions: [
+      {
+        id: 'i6-q1',
+        islandId: 5,
+        concept: { fr: 'Défense SQLi', en: 'SQLi Defense' },
+        prompt: {
+          fr: 'Quelle est la meilleure défense structurelle contre l’injection SQL ?',
+          en: 'What is the strongest structural defense against SQL injection?',
+        },
+        options: [
+          { fr: 'Les requêtes préparées / paramétrées (PDO, PreparedStatement)', en: 'Prepared / parameterized queries (PDO, PreparedStatement)' },
+          { fr: 'Cacher la barre d’URL', en: 'Hide the URL bar' },
+          { fr: 'Utiliser un mot de passe admin plus long', en: 'Use a longer admin password' },
+          { fr: 'Désactiver le CSS', en: 'Disable CSS' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Avec une requête préparée, le moteur SQL ne traite JAMAIS la saisie utilisateur comme une instruction exécutable.',
+          en: 'With prepared queries, the SQL engine NEVER interprets user input as executable commands.',
+        },
+        wrongHint: { fr: 'Il faut séparer la structure de la requête et les valeurs fournies.', en: 'Separate query structure from user-supplied values.' },
+        sourceRef: 'sql injection...pdf, p.11–12 · cours_sécurité1_27.pdf, p.48',
+        difficulty: 850,
+      },
+      {
+        id: 'i6-q2',
+        islandId: 5,
+        concept: { fr: 'Blind SQL Injection', en: 'Blind SQL Injection' },
+        prompt: {
+          fr: 'Comment fonctionne une injection SQL aveugle (Blind SQLi) ?',
+          en: 'How does Blind SQL injection work?',
+        },
+        options: [
+          { fr: 'L’attaquant observe des réponses vrai/faux ou le temps de réponse sans voir directement les données', en: 'The attacker infers info from true/false responses or response timing without seeing raw output' },
+          { fr: 'Il éteint son ordinateur', en: 'They turn off their screen' },
+          { fr: 'Il modifie un fichier image PNG', en: 'They edit a PNG image' },
+          { fr: 'Il supprime les logs réseau', en: 'They wipe network logs' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Deux variantes vues dans l’exposé : Boolean-based (comportement vrai/faux) et Time-based (délai de réponse).',
+          en: 'Two classic variants: Boolean-based (true/false cues) and Time-based (response delays).',
+        },
+        wrongHint: { fr: 'Aucun message d’erreur n’est affiché : l’attaquant devine par déduction.', en: 'No error message shows—the attacker infers bit by bit.' },
+        sourceRef: 'sql injection...pdf, p.7',
+        difficulty: 1200,
+      },
+      {
+        id: 'i6-q3',
+        islandId: 5,
+        concept: { fr: 'XSS Stocké vs Réfléchi vs DOM', en: 'Stored vs Reflected vs DOM XSS' },
+        prompt: {
+          fr: 'Quel type de XSS est enregistré sur le serveur (ex. commentaire) et frappe chaque visiteur de la page ?',
+          en: 'Which XSS type is saved on the server (e.g., comments) and hits every visitor to that page?',
+        },
+        options: [
+          { fr: 'XSS Stocké (Stored XSS)', en: 'Stored XSS' },
+          { fr: 'XSS Réfléchi (Reflected XSS)', en: 'Reflected XSS' },
+          { fr: 'XSS Physique', en: 'Physical XSS' },
+          { fr: 'SYN Flood', en: 'SYN Flood' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Le XSS stocké est persistant et multi-victimes. Le XSS DOM reste côté client via JavaScript (`innerHTML = location.hash`).',
+          en: 'Stored XSS persists and hits every viewer. DOM XSS runs purely client-side (e.g., `innerHTML = location.hash`).',
+        },
+        wrongHint: { fr: 'Le mot-clé est « enregistré en base ».', en: 'The clue is “saved on the server.”' },
+        sourceRef: 'Attaques XSS.pdf, p.5 · cours_sécurité1_27.pdf, p.20',
+        difficulty: 850,
+      },
+      {
+        id: 'i6-q4',
+        islandId: 5,
+        concept: { fr: 'Protection XSS', en: 'XSS Protection' },
+        prompt: {
+          fr: 'En PHP, quelle fonction neutralise `<`, `>`, `"`, `\'` avant d’afficher une donnée dans du HTML ?',
+          en: 'In PHP, which function escapes `<`, `>`, `"`, `\'` before outputting data into HTML?',
+        },
+        options: [
+          { fr: 'htmlspecialchars($x, ENT_QUOTES, \'UTF-8\')', en: 'htmlspecialchars($x, ENT_QUOTES, \'UTF-8\')' },
+          { fr: 'str_replace("<script>", "", $x)', en: 'str_replace("<script>", "", $x)' },
+          { fr: 'md5($x)', en: 'md5($x)' },
+          { fr: 'echo $x', en: 'echo $x' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'ENT_QUOTES convertit aussi les apostrophes et guillemets, bloquant même les injections dans les attributs HTML.',
+          en: 'ENT_QUOTES escapes quotes too, preventing attribute-breakout XSS.',
+        },
+        wrongHint: { fr: 'Évite `str_replace` qui se contourne trivialement !', en: 'Avoid `str_replace`, which is trivially bypassed!' },
+        sourceRef: 'cours_sécurité1_27.pdf, p.22 & p.25',
+        difficulty: 1000,
+      },
+      {
+        id: 'i6-q5',
+        islandId: 5,
+        concept: { fr: 'Attribut cookie HttpOnly', en: 'HttpOnly Cookie Flag' },
+        prompt: {
+          fr: 'Quel attribut de cookie empêche JavaScript de lire le cookie de session via `document.cookie` ?',
+          en: 'Which cookie attribute prevents JavaScript from reading the session cookie via `document.cookie`?',
+        },
+        options: [
+          { fr: 'HttpOnly', en: 'HttpOnly' },
+          { fr: 'Secure', en: 'Secure' },
+          { fr: 'Max-Age', en: 'Max-Age' },
+          { fr: 'Path', en: 'Path' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'HttpOnly bloque l’accès JS (réduit le vol de session par XSS). Secure force HTTPS ; SameSite=Strict bloque le CSRF.',
+          en: 'HttpOnly blocks JS access (mitigates XSS cookie theft). Secure enforces HTTPS; SameSite=Strict helps block CSRF.',
+        },
+        wrongHint: { fr: 'Le cookie devient accessible en HTTP uniquement, pas via JS.', en: 'The cookie stays HTTP-only, hidden from JavaScript.' },
+        sourceRef: 'cours_sécurité1_27.pdf, p.29',
+        difficulty: 1000,
+      },
+    ],
+  },
+
+  // ===================== ISLAND 7 =====================
+  {
+    id: 6,
+    number: 7,
+    name: { fr: 'Salle de crise', en: 'Crisis Room' },
+    place: { fr: 'SOC & Gouvernance ISO 27001', en: 'SOC & ISO 27001 Governance' },
+    topics: { fr: 'ISO 27001:2022, preuves, RPO/RTO & lois 05-20 / 09-08', en: 'ISO 27001:2022, Evidence, RPO/RTO & Laws' },
+    color: '#FACC15',
+    accent: '#FFFAD6',
+    position: [-0.8, 2.7, 4.9],
+    villainId: 'villain-chaos',
+    villainName: 'Le Chaos',
+    villainTitle: { fr: 'Tourbillon de panique', en: 'Panic Whirlwind' },
+    mentorAnalogy: {
+      fr: 'En crise, ISO 27001:2022 est notre boussole : isoler sans éteindre (préserver la RAM), horodater avec NTP (A.8.17), calculer l’empreinte SHA-256 des preuves (A.5.28) et restaurer selon RPO/RTO.',
+      en: 'In a crisis, ISO 27001:2022 is our compass: isolate without powering off (keep RAM), sync clocks via NTP (A.8.17), hash evidence with SHA-256 (A.5.28), and restore within RPO/RTO.',
+    },
+    villainTaunt: {
+      fr: 'Vendredi 16 h… samedi 3 h… lundi 8 h tout est chiffré ! Qui décide quoi ? PANIQUE !',
+      en: 'Friday 4 PM… Saturday 3 AM… Monday 8 AM everything is encrypted! Who decides what? PANIC!',
+    },
+    villainDefeat: {
+      fr: 'Impossible ! Votre cellule de crise était chronométrée et chaque preuve est intacte !',
+      en: 'Impossible! Your crisis team stayed calm and every piece of evidence is intact!',
+    },
+    dialogueChoices: [
+      {
+        label: { fr: 'Isoler du réseau, garder sous tension, prévenir le RSSI', en: 'Isolate from network, keep powered on, notify CISO' },
+        reply: { fr: 'Parfait ! C’est la bonne séquence RFC 3227 & A.5.28.', en: 'Perfect! Right sequence per RFC 3227 & A.5.28.' },
+        mood: 'happy',
+      },
+      {
+        label: { fr: 'Débrancher la prise électrique tout de suite', en: 'Pull the power cord immediately' },
+        reply: { fr: 'Non ! Tu effacerais toutes les preuves volatiles en mémoire vive (RAM).', en: 'No! You’d wipe all volatile forensic evidence in RAM.' },
+        mood: 'hurt',
+      },
+    ],
+    bitHint: {
+      fr: 'Attention aux nuances légales de votre exposé : loi 05-20 = dès connaissance ; loi 09-08 ≠ 72 h ; RGPD = 72 h.',
+      en: 'Note the legal distinction from your deck: Law 05-20 = upon awareness; Law 09-08 ≠ 72h; GDPR = 72h.',
+    },
+    miniGames: [
+      {
+        type: 'crisis',
+        title: { fr: 'Crise ESTK (Vendredi → Lundi)', en: 'ESTK Crisis Story (Fri → Mon)' },
+        desc: { fr: 'Scénario fictif chronométré : tes décisions changent la fin et la conformité ISO !', en: 'Timed fictional story: your choices drive the outcome and ISO score!' },
+      },
+    ],
+    chestReward: { coins: 120, badgeId: 'badge-crisis' },
+    caseFileId: 'wannacry-2017',
+    sourceSummary: 'Presentation_Cyber_avec_jeu.pptx (s.2–25) · memoire_cyber.html · cours_sécurité_27.pdf (p.17)',
+    questions: [
+      {
+        id: 'i7-q1',
+        islandId: 6,
+        concept: { fr: 'RPO vs RTO', en: 'RPO vs RTO' },
+        prompt: {
+          fr: 'Quelle est la différence exacte entre RPO et RTO ?',
+          en: 'What is the exact difference between RPO and RTO?',
+        },
+        options: [
+          { fr: 'RPO = perte de données maximale tolérée ; RTO = durée d’interruption maximale', en: 'RPO = max acceptable data loss; RTO = max acceptable downtime' },
+          { fr: 'RPO = prix du serveur ; RTO = nombre d’utilisateurs', en: 'RPO = server price; RTO = user count' },
+          { fr: 'Ils veulent dire exactement la même chose', en: 'They mean the exact same thing' },
+          { fr: 'RTO mesure uniquement la taille des logs', en: 'RTO only measures log size' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'RPO (Recovery Point Objective) regarde en arrière dans le temps (données perdues). RTO (Recovery Time Objective) mesure le temps pour redémarrer.',
+          en: 'RPO looks back at how much data you can lose. RTO measures how fast you must bring service back.',
+        },
+        wrongHint: { fr: 'P = Point (point de sauvegarde) · T = Time (temps d’arrêt).', en: 'P = Point (backup point) · T = Time (downtime).' },
+        sourceRef: 'memoire_cyber.html · Presentation_Cyber_avec_jeu.pptx, s.25',
+        difficulty: 850,
+      },
+      {
+        id: 'i7-q2',
+        islandId: 6,
+        concept: { fr: 'Collecte des preuves (A.5.28)', en: 'Evidence Collection (A.5.28)' },
+        prompt: {
+          fr: 'À quoi sert une empreinte cryptographique SHA-256 lors de la collecte de preuves (ISO 27001 A.5.28) ?',
+          en: 'What is a SHA-256 hash used for during evidence collection (ISO 27001 A.5.28)?',
+        },
+        options: [
+          { fr: 'Prouver l’intégrité : si un seul octet du fichier change, l’empreinte change', en: 'Prove integrity: if even one byte changes, the hash changes' },
+          { fr: 'Compresser le disque dur', en: 'Compress the hard drive' },
+          { fr: 'Bloquer le Wi-Fi public', en: 'Block public Wi-Fi' },
+          { fr: 'Accélérer le DNS', en: 'Speed up DNS' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'SHA-256 garantit que la preuve n’a pas été altérée entre sa collecte et son audit.',
+          en: 'SHA-256 proves evidence has not been tampered with between collection and audit.',
+        },
+        wrongHint: { fr: 'C’est une « empreinte digitale » numérique unique.', en: 'It acts like a unique digital fingerprint.' },
+        sourceRef: 'Presentation_Cyber_avec_jeu.pptx, s.18 & s.25',
+        difficulty: 1000,
+      },
+      {
+        id: 'i7-q3',
+        islandId: 6,
+        concept: { fr: 'Synchronisation NTP (A.8.17)', en: 'NTP Time Sync (A.8.17)' },
+        prompt: {
+          fr: 'Pourquoi la mesure ISO 27001 A.8.17 impose-t-elle une source NTP unique sur les serveurs ?',
+          en: 'Why does ISO 27001 control A.8.17 require a single synchronized NTP source?',
+        },
+        options: [
+          { fr: 'Pour corréler précisément les horodatages des journaux lors d’une enquête', en: 'To correlate log timestamps accurately across systems during investigations' },
+          { fr: 'Pour changer la langue des PC', en: 'To change system language' },
+          { fr: 'Pour augmenter la bande passante', en: 'To boost bandwidth' },
+          { fr: 'Pour éviter les mots de passe', en: 'To eliminate passwords' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Si les horloges divergent, impossible de reconstituer la vraie chronologie d’une attaque entre pare-feu, serveur web et AD.',
+          en: 'Drifting clocks make reconstructing an accurate attack timeline across firewalls and servers impossible.',
+        },
+        wrongHint: { fr: 'NTP sert à mettre tous les serveurs à la même heure exacte.', en: 'NTP keeps every server on the exact same clock.' },
+        sourceRef: 'Presentation_Cyber_avec_jeu.pptx, s.17',
+        difficulty: 1000,
+      },
+      {
+        id: 'i7-q4',
+        islandId: 6,
+        concept: { fr: 'Lois 05-20, 09-08 & RGPD', en: 'Moroccan Laws 05-20, 09-08 & GDPR' },
+        prompt: {
+          fr: 'Quelle affirmation sur les délais de notification d’incident est EXACTE (d’après votre exposé) ?',
+          en: 'Which statement about incident notification deadlines is ACCURATE (per your slides)?',
+        },
+        options: [
+          { fr: 'RGPD : 72 h (si applicable) ; loi 05-20 : dès connaissance ; la loi 09-08 ne fixe pas ce délai de 72 h', en: 'GDPR: 72h (if applicable); Law 05-20: upon awareness; Law 09-08 sets no 72h rule' },
+          { fr: 'La loi 09-08 impose exactement 72 h', en: 'Law 09-08 imposes exactly 72h' },
+          { fr: 'Aucune notification n’est jamais requise', en: 'No notification is ever required' },
+          { fr: 'ISO 27001 impose P1 = 15 minutes dans le monde entier', en: 'ISO 27001 mandates P1 = 15 min worldwide' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Bravo ! Ne jamais confondre RGPD (72 h), loi 05-20 (dès la connaissance de l’incident, art. 8) et loi 09-08. Les délais P1/P3 sont des exemples internes.',
+          en: 'Well spotted! Never mix up GDPR (72h), Law 05-20 (upon awareness, art. 8), and Law 09-08. P1/P3 times are illustrative internal SLAs.',
+        },
+        wrongHint: { fr: 'Le délai de 72 h vient du RGPD européen, pas de la loi marocaine 09-08 !', en: 'The 72-hour clock comes from EU GDPR, not Moroccan Law 09-08!' },
+        sourceRef: 'Presentation_Cyber_avec_jeu.pptx, s.16 & s.18',
+        difficulty: 1200,
+      },
+      {
+        id: 'i7-q5',
+        islandId: 6,
+        concept: { fr: 'MTTD', en: 'MTTD' },
+        prompt: {
+          fr: 'Que mesure l’indicateur MTTD (Mean Time To Detect) ?',
+          en: 'What does MTTD (Mean Time To Detect) measure?',
+        },
+        options: [
+          { fr: 'Le temps moyen de détection d’un incident : plus il est court, mieux c’est', en: 'Average time to detect an incident: shorter is better' },
+          { fr: 'La vitesse de frappe du clavier', en: 'Typing speed' },
+          { fr: 'Le nombre de pixels de l’écran', en: 'Screen pixel count' },
+          { fr: 'Le budget annuel du serveur', en: 'Annual server budget' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Un MTTD court réduit la fenêtre d’action de l’attaquant avant que l’incident ne devienne une crise majeure.',
+          en: 'A low MTTD shrinks the attacker’s dwell time before an incident escalates into a crisis.',
+        },
+        wrongHint: { fr: 'D = Detect (détecter).', en: 'D = Detect.' },
+        sourceRef: 'memoire_cyber.html · Presentation_Cyber_avec_jeu.pptx, s.24–25',
+        difficulty: 850,
+      },
+    ],
+  },
+
+  // ===================== ISLAND 8 — FINAL BOSS =====================
+  {
+    id: 7,
+    number: 8,
+    name: { fr: 'Toit du campus', en: 'Campus Rooftop' },
+    place: { fr: 'Antenne Centrale ESTK', en: 'ESTK Central Antenna' },
+    topics: { fr: 'Boss Final : synthèse de tout le module !', en: 'Final Boss: Full Module Synthesis!' },
+    color: '#EC4899',
+    accent: '#FCE4F2',
+    position: [0.0, 3.85, 0.2],
+    villainId: 'villain-ranconix',
+    villainName: 'Rançonix',
+    villainTitle: { fr: 'Roi Rançongiciel (Boss Final)', en: 'Ransomware King (Final Boss)' },
+    mentorAnalogy: {
+      fr: 'C’est l’heure de vérité sur le toit de l’EST ! Rançonix combine tout : ingénierie sociale, réseau, DDoS, code web et gestion de crise. Montre-lui ce que tu sais !',
+      en: 'Showdown on the EST rooftop! Rançonix mixes everything: social engineering, networking, DDoS, web code, and crisis response. Show him what you’ve mastered!',
+    },
+    villainTaunt: {
+      fr: 'MOUAHAHA ! J’ai verrouillé l’antenne du campus avec un cadenas quantique… réponds ou tout reste chiffré !',
+      en: 'MWAHAHA! I locked the campus antenna with a giant padlock… answer right or stay encrypted forever!',
+    },
+    villainDefeat: {
+      fr: 'Nooon ! Mes chaînes se brisent ! Le campus de l’EST Kénitra est totalement sécurisé !',
+      en: 'Nooo! My chains are shattering! The EST Kénitra campus is completely secured!',
+    },
+    dialogueChoices: [
+      {
+        label: { fr: 'En garde, Rançonix ! Sauvegardes hors ligne prêtes !', en: 'En garde, Rançonix! Offline backups ready!' },
+        reply: { fr: 'Grrr… tu ne vas pas céder à la rançon ? On va voir ça !', en: 'Grrr… refusing to pay the ransom? Let’s see what you’ve got!' },
+        mood: 'talk',
+      },
+      {
+        label: { fr: 'Vérifier mes acquis avant le combat', en: 'Check my skills before fighting' },
+        reply: { fr: 'Un vrai gardien prépare toujours sa défense en profondeur !', en: 'A true guardian always prepares defense in depth!' },
+        mood: 'happy',
+      },
+    ],
+    bitHint: {
+      fr: 'Le Boss Final mélange des questions de toutes les îles précédentes + niveau avancé !',
+      en: 'The Final Boss blends questions across ALL previous islands!',
+    },
+    miniGames: [
+      {
+        type: 'boss-mix',
+        title: { fr: 'Raid Final vs Rançonix', en: 'Final Boss Raid vs Rançonix' },
+        desc: { fr: 'Bataille épique multi-thèmes pour sauver tout le campus !', en: 'Epic cross-module boss battle to save the whole campus!' },
+      },
+    ],
+    chestReward: { coins: 250, badgeId: 'badge-champion' },
+    caseFileId: 'samy-2005',
+    sourceSummary: 'Synthèse complète : Cours Pr. Younes CHIHAB + 12 présentations étudiantes',
+    questions: [
+      {
+        id: 'i8-q1',
+        islandId: 7,
+        concept: { fr: 'Security by Design', en: 'Security by Design' },
+        prompt: {
+          fr: 'Qu’est-ce que le principe « Security by Design » vu en fin de cours ?',
+          en: 'What is “Security by Design” covered at the end of the course?',
+        },
+        options: [
+          { fr: 'Intégrer la notion de risque et de sécurité dès la conception du projet, avant de coder', en: 'Integrate risk and security from initial design, before coding starts' },
+          { fr: 'Acheter un antivirus seulement après une attaque', en: 'Buy antivirus only after getting breached' },
+          { fr: 'Rendre le site joli en violet', en: 'Make the website look purple' },
+          { fr: 'Cacher les bugs sans les corriger', en: 'Hide bugs without patching them' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Security by Design identifie les vulnérabilités avant l’implémentation (ex. en s’appuyant sur l’OWASP Top 10).',
+          en: 'Security by Design identifies flaws before implementation (e.g., guided by the OWASP Top 10).',
+        },
+        wrongHint: { fr: '« By Design » veut dire dès le départ.', en: '“By Design” means built in from day one.' },
+        sourceRef: 'cours_sécurité1_27.pdf, p.55',
+        difficulty: 1000,
+      },
+      {
+        id: 'i8-q2',
+        islandId: 7,
+        concept: { fr: 'FTP vs SFTP / Telnet vs SSH', en: 'FTP vs SFTP / Telnet vs SSH' },
+        prompt: {
+          fr: 'Pourquoi faut-il remplacer FTP (ports 20/21) et Telnet (port 23) par SFTP et SSH ?',
+          en: 'Why should FTP (ports 20/21) and Telnet (port 23) be replaced by SFTP and SSH?',
+        },
+        options: [
+          { fr: 'FTP et Telnet transmettent les mots de passe et données en clair sur le réseau', en: 'FTP and Telnet transmit passwords and data in plaintext' },
+          { fr: 'FTP et Telnet ne fonctionnent pas sur Linux', en: 'FTP and Telnet don’t work on Linux' },
+          { fr: 'SFTP utilise moins de câbles', en: 'SFTP needs fewer cables' },
+          { fr: 'Telnet est chiffré par défaut', en: 'Telnet is encrypted by default' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'En clair, toute écoute réseau (Wireshark/tcpdump) lit directement vos identifiants. SFTP et SSH chiffrent la session.',
+          en: 'In plaintext, any packet sniffer (Wireshark/tcpdump) reads credentials instantly. SFTP and SSH encrypt traffic.',
+        },
+        wrongHint: { fr: 'Pense à la lisibilité des mots de passe sur le réseau.', en: 'Think about whether passwords are readable on the wire.' },
+        sourceRef: 'cours_sécurité_27.pdf, p.27–28',
+        difficulty: 1000,
+      },
+      {
+        id: 'i8-q3',
+        islandId: 7,
+        concept: { fr: 'Loi 07-03 (Cadre légal)', en: 'Moroccan Law 07-03' },
+        prompt: {
+          fr: 'Que sanctionne la loi marocaine n° 07-03 citée dans les présentations réseau ?',
+          en: 'What does Moroccan Law 07-03 cited in the network presentations cover?',
+        },
+        options: [
+          { fr: 'Les atteintes aux systèmes de traitement automatisé de données (accès/interception non autorisés)', en: 'Offenses against automated data-processing systems (unauthorized access/interception)' },
+          { fr: 'Les retards de bus à Kénitra', en: 'Bus delays in Kénitra' },
+          { fr: 'Le choix des polices de caractères', en: 'Font licensing choices' },
+          { fr: 'Les couleurs des VLAN', en: 'VLAN color coding' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'Tout test offensif doit être autorisé par écrit et cantonné à un laboratoire isolé — jamais sur le réseau du campus ou d’un tiers.',
+          en: 'All offensive testing requires written permission and isolated lab machines—never campus or third-party networks.',
+        },
+        wrongHint: { fr: 'C’est le cadre légal marocain de la fraude informatique.', en: 'It is Morocco’s legal framework on computer fraud.' },
+        sourceRef: 'DoS_DDoS_UIT.pptx, s.11 · ARP_Spoofing_ESTK_anime.pptx, s.10',
+        difficulty: 1000,
+      },
+      {
+        id: 'i8-q4',
+        islandId: 7,
+        concept: { fr: 'Pentest vs Audit', en: 'Pentest vs Security Audit' },
+        prompt: {
+          fr: 'Quelle est la différence principale entre un audit documentaire et un pentest ?',
+          en: 'What is the key difference between a security audit and a pentest?',
+        },
+        options: [
+          { fr: 'Le pentest tente d’exploiter réellement les failles pour prouver leur exploitabilité', en: 'A pentest actively attempts to exploit flaws to prove real exploitability' },
+          { fr: 'Le pentest est illégal même avec contrat', en: 'A pentest is illegal even with written permission' },
+          { fr: 'L’audit se fait sans regarder aucun document', en: 'An audit ignores documentation' },
+          { fr: 'Aucune différence', en: 'No difference' },
+        ],
+        correctIndex: 0,
+        explanation: {
+          fr: 'L’audit étudie la documentation et la configuration ; le pentest (Black/White/Grey box) simule une attaque éthique autorisée.',
+          en: 'An audit reviews docs/configs; a pentest (Black/White/Grey box) simulates an authorized ethical attack.',
+        },
+        wrongHint: { fr: 'L’un examine, l’autre tente une intrusion éthique réelle.', en: 'One reviews; the other performs an authorized ethical intrusion.' },
+        sourceRef: 'cours_sécurité_27.pdf, p.19–20',
+        difficulty: 1200,
+      },
+    ],
+  },
+];
+
+// Combine final boss mix with 4 bonus questions from islands 1–7 for rich exam & boss pools
+export const ALL_QUESTIONS = ISLANDS.flatMap((i) => i.questions);
+
+export const MEMORY_PAIRS_BILINGUAL = [
+  {
+    id: 'rpo',
+    term: { fr: 'RPO', en: 'RPO' },
+    def: { fr: 'Perte de données max tolérée', en: 'Max acceptable data loss' },
+    explain: { fr: 'RPO : de combien de données accepte-t-on la perte ?', en: 'RPO: how much data loss can the org tolerate?' },
+  },
+  {
+    id: 'rto',
+    term: { fr: 'RTO', en: 'RTO' },
+    def: { fr: 'Durée d’interruption maximale', en: 'Max acceptable downtime' },
+    explain: { fr: 'RTO : combien de temps le service peut-il rester arrêté ?', en: 'RTO: how long can the service remain offline?' },
+  },
+  {
+    id: 'sha256',
+    term: { fr: 'SHA-256', en: 'SHA-256' },
+    def: { fr: 'Empreinte prouvant l’intégrité', en: 'Hash proving file integrity' },
+    explain: { fr: 'Si un octet change, l’empreinte change immédiatement.', en: 'If a single byte changes, the hash changes immediately.' },
+  },
+  {
+    id: 'p1',
+    term: { fr: 'P1', en: 'P1' },
+    def: { fr: 'Priorité critique : 15 min*', en: 'Critical priority: 15 min*' },
+    explain: { fr: '*Exemple interne de votre exposé (non imposé par ISO 27001).', en: '*Illustrative SLA from your deck (not mandated by ISO 27001).' },
+  },
+  {
+    id: 'a528',
+    term: { fr: 'A.5.28', en: 'A.5.28' },
+    def: { fr: 'Collecte des preuves (ISO)', en: 'Evidence collection (ISO)' },
+    explain: { fr: 'ISO/IEC 27001:2022 Annexe A, mesure 5.28.', en: 'ISO/IEC 27001:2022 Annex A, control 5.28.' },
+  },
+  {
+    id: 'mttd',
+    term: { fr: 'MTTD', en: 'MTTD' },
+    def: { fr: 'Temps moyen de détection', en: 'Mean Time To Detect' },
+    explain: { fr: 'Plus il est court, plus la réaction est rapide.', en: 'Shorter MTTD means faster containment.' },
+  },
+];
